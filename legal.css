@@ -28,7 +28,7 @@ ul { padding-left: 20px; }
 .summary strong { font-size: 17px; }
 .summary li { color: var(--ink); }
 footer { border-top: 1px solid var(--line); margin-top: 56px; padding: 24px 0 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
-footer nav { display: flex; gap: 18px; }
+footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
 footer a { color: var(--muted); min-height: 44px; display: inline-flex; align-items: center; }
 .lang { display: inline-block; font-weight: 600; min-height: 44px; line-height: 44px; }
 hr { border: 0; border-top: 2px solid var(--ink); margin: 64px 0 24px; }

@@ -156,6 +156,9 @@
   .faq p { margin: 0 0 18px; color: var(--soft); line-height: 1.55; max-width: 720px; }
 
   .final { text-align: left; }
+  .contact { margin: 28px 0 0; font-size: 16px; color: var(--soft); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .contact a { color: var(--ink); font-weight: 600; }
+  .copy { font: inherit; font-size: 13px; font-family: var(--mono); min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer; }
   footer { border-top: 1px solid var(--line); padding: 28px 0 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
   footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
   footer a { color: var(--muted); min-height: 44px; display: inline-flex; align-items: center; }
@@ -353,6 +356,10 @@
           <p>No. Unhunch is a general wellness app, not a medical device or treatment. If something hurts, stop and talk to a professional.</p>
         </details>
         <details>
+          <summary>How do I reach you?</summary>
+          <p>Email <a href="mailto:hello@getunhunch.com">hello@getunhunch.com</a>. Questions, bugs and ideas are all welcome. We usually reply within two working days.</p>
+        </details>
+        <details>
           <summary>Where can I get it?</summary>
           <p>Unhunch is on the <a href="https://apps.apple.com/app/id6837185633">App Store</a> for iPhone. Android is coming later.</p>
         </details>
@@ -367,6 +374,7 @@
       <div class="form">
         <a class="btn" href="https://apps.apple.com/app/id6837185633">Download on the App Store <span class="arrow" aria-hidden="true">→</span></a>
       </div>
+      <p class="contact" id="contact">Questions, bugs or ideas? Write to <a href="mailto:hello@getunhunch.com">hello@getunhunch.com</a> <button type="button" class="copy" data-copy="hello@getunhunch.com">Copy</button></p>
     </div>
   </section>
 </main>
@@ -378,12 +386,25 @@
       <a href="/privacy">Privacy</a>
       <a href="/terms">Terms</a>
       <a href="/support">Support</a>
-      <a href="mailto:hello@getunhunch.com">Contact</a>
+      <a href="mailto:hello@getunhunch.com">hello@getunhunch.com</a>
     </nav>
   </footer>
 </div>
 
 <script>
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var v = b.getAttribute('data-copy');
+    var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1800); };
+    var fallback = function () {
+      var ta = document.createElement('textarea'); ta.value = v; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+      try { if (document.execCommand('copy')) done(); } catch (e) {}
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(v).then(done, fallback); else fallback();
+  });
+});
 (function spineDemo() {
   const spine = document.getElementById('spine');
   const minsEl = document.getElementById('mins');
