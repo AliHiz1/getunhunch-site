@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unhunch : posture et étirements d’une minute au bureau</title>
+<meta name="description" content="Unhunch te rappelle de soigner ta posture et de te lever quand tu restes trop longtemps sans bouger, puis te guide dans un étirement d’une minute. Juste avec ton iPhone. Gratuit.">
+<meta property="og:title" content="Unhunch : fini le dos voûté">
+<meta property="og:description" content="Rappels de posture et étirements d’une minute à ton bureau. Juste avec ton téléphone.">
+<meta property="og:type" content="website">
+<!-- Alan adı farklıysa bu iki adresi güncelle (og:image tam adres olmalı) -->
+<meta property="og:url" content="https://getunhunch.com/fr/">
+<link rel="canonical" href="https://getunhunch.com/fr/">
+<link rel="alternate" hreflang="en" href="https://getunhunch.com/">
+<link rel="alternate" hreflang="es" href="https://getunhunch.com/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://getunhunch.com/pt/">
+<link rel="alternate" hreflang="de" href="https://getunhunch.com/de/">
+<link rel="alternate" hreflang="fr" href="https://getunhunch.com/fr/">
+<link rel="alternate" hreflang="it" href="https://getunhunch.com/it/">
+<link rel="alternate" hreflang="tr" href="https://getunhunch.com/tr/">
+<link rel="alternate" hreflang="x-default" href="https://getunhunch.com/">
+<meta property="og:image" content="https://getunhunch.com/og-image-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://getunhunch.com/og-image-fr.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ECEDE7">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  :root {
+    --bg: #ECEDE7; --ink: #121412; --muted: #4F544D; --soft: #3A3F39; --line: #C9CBC2; --signal: #C8F31D;
+    --dark-line: #3A3F39; --on-dark: #ECEDE7; --on-dark-muted: #A9AEA5;
+    --sans: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img, svg { display: block; }
+  h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--bg); padding: 12px 16px; border-radius: 16px; z-index: 10; }
+  .skip:focus { left: 8px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+  h1, h2 { font-weight: 700; letter-spacing: -0.045em; text-wrap: balance; }
+  h1 { font-size: calc(clamp(50px, 7.2vw, 92px) * var(--h1, 1)); line-height: 1.06; }
+  h2 { font-size: calc(clamp(36px, 5vw, 60px) * var(--h2, 1)); line-height: 1.1; }
+  h1 span, h2 span { display: block; width: fit-content; }
+  h1 .mark, h2 .mark { background: var(--signal); color: var(--ink); border-radius: 8px; padding: 0 0.17em 0.05em; margin-left: -0.17em; }
+  .lime .mark { background: var(--ink); color: var(--signal); }
+  .lede { font-size: 19px; line-height: 1.5; color: var(--soft); max-width: 500px; margin-top: 24px; text-wrap: pretty; }
+
+  .btn {
+    min-height: 56px; border-radius: 16px; border: 2px solid var(--ink); background: var(--ink); color: var(--bg);
+    font-weight: 700; padding: 0 24px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  }
+  .btn svg { color: var(--signal); }
+  .btn:hover { background: #2A2E29; }
+  .btn.signal { background: var(--signal); border-color: var(--signal); color: var(--ink); }
+  .btn.signal svg { color: var(--ink); }
+  .btn.signal:hover { background: #D6FA4B; }
+
+  .nav { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; }
+  .wordmark { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; font-size: 22px; letter-spacing: -0.03em; text-decoration: none; }
+  .wordmark::before { content: ""; width: 4px; height: 22px; border-radius: 2px; background: currentColor; }
+  .nav nav { display: flex; align-items: center; gap: 28px; font-size: 15px; font-weight: 600; }
+  .nav nav a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; }
+  .nav nav a:not(.nav-cta):hover { text-decoration: underline; text-underline-offset: 4px; }
+  .nav .nav-cta { border: 2px solid var(--ink); border-radius: 16px; padding: 0 16px; }
+  .nav .nav-cta:hover { background: var(--ink); color: var(--bg); }
+
+  .lang { position: relative; }
+  .lang summary { list-style: none; cursor: pointer; min-height: 44px; min-width: 44px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .lang summary::-webkit-details-marker { display: none; }
+  .lang ul { position: absolute; right: 0; top: 48px; z-index: 5; min-width: 200px; padding: 8px; border-radius: 16px; background: var(--ink); color: var(--on-dark); }
+  .nav .lang li a { display: flex; padding: 0 12px; border-radius: 8px; }
+  .lang [aria-current] { background: var(--signal); color: var(--ink); }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-top: 32px; padding-bottom: 96px; }
+  .get { margin-top: 32px; }
+  .offer { margin-top: 16px; font-size: 15px; color: var(--muted); }
+  .demo { justify-self: center; width: 100%; max-width: 366px; }
+  .demo-note { margin-top: 16px; font-size: 15px; color: var(--muted); text-align: center; }
+  .phone { position: relative; padding: 10px; border-radius: 56px; background: var(--ink); overflow: hidden; }
+
+  /* telefondaki Today ekranı: uygulamadaki ölçülerle */
+  .today { background: var(--ink); color: var(--on-dark); padding: 14px 18px 24px; }
+  .island { width: 104px; height: 30px; border-radius: 16px; background: #000; margin: 0 auto 20px; }
+  .today .small { font-size: 13px; line-height: 16px; color: var(--on-dark-muted); }
+  .today .small b { font-weight: 600; }
+  .t-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+  .t-head .wordmark { min-height: 0; font-size: 20px; }
+  .t-main { display: grid; grid-template-columns: minmax(0, 1fr) 84px; gap: 12px; }
+  .t-count { display: flex; flex-direction: column; justify-content: space-between; min-height: 238px; }
+  .big { font: 700 84px/0.95 var(--mono); letter-spacing: -0.06em; margin-top: 8px; white-space: nowrap; }
+  .big small { font-size: 18px; font-weight: 400; letter-spacing: 0; margin-left: 8px; }
+  .ruler { position: relative; height: 16px; }
+  .ruler i { position: absolute; left: 0; top: 7px; height: 2px; }
+  .ruler .track { right: 0; background: var(--dark-line); }
+  .ruler .fill { background: var(--on-dark); }
+  .ruler .marker { top: 1px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; border: 2px solid var(--on-dark); background: var(--ink); }
+  .ruler-labels { display: flex; justify-content: space-between; font: 400 13px/16px var(--mono); color: var(--on-dark-muted); margin-top: 6px; }
+  .status { font-size: 15px; line-height: 20px; }
+  .spine { display: flex; flex-direction: column; align-items: center; gap: 4.5px; padding-right: 22px; }
+  .spine i { display: block; flex: none; border: 2px solid var(--on-dark); background: var(--on-dark); height: 12px; border-radius: 4px; transition: transform 0.6s cubic-bezier(.2,.7,.2,1), background-color 0.4s; }
+  .spine .head { width: 27px; height: 27px; border-radius: 50%; background: transparent; margin-bottom: 4px; }
+  .t-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 24px 0 28px; }
+  .t-actions > * { min-height: 52px; border-radius: 16px; border: 2px solid var(--on-dark); background: transparent; color: var(--on-dark); font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+  .is-idle .t-stretch, .is-past .t-up { background: var(--signal); border-color: var(--signal); color: var(--ink); }
+  .t-list { display: flex; flex-direction: column; }
+  .t-row { gap: 8px; display: grid; grid-template-columns: 70px 1fr auto; align-items: center; min-height: 48px; border-bottom: 1px solid var(--dark-line); font-size: 15px; }
+  .t-row .when { font: 700 14px/20px var(--mono); }
+  .t-row .now { justify-self: start; background: var(--signal); color: var(--ink); border-radius: 8px; padding: 2px 8px; font: 700 14px/20px var(--sans); }
+  .is-idle .now, .is-past .if { display: none; }
+
+  .note { background: #FFF; color: var(--ink); border-radius: 24px; padding: 16px; display: flex; gap: 12px; align-items: flex-start; text-align: left; }
+  .note svg { flex: none; border-radius: 10px; }
+  .note strong { display: flex; justify-content: space-between; gap: 8px; line-height: 1.3; }
+  .note strong span { font-size: 14px; font-weight: 400; color: var(--muted); }
+  .note p { font-size: 15px; line-height: 1.4; margin-top: 4px; }
+  .phone .note { position: absolute; left: 16px; right: 16px; top: 64px; z-index: 1; font-size: 15px; box-shadow: 0 12px 32px rgb(0 0 0 / .45); transform: translateY(-200px); visibility: hidden; transition: transform .45s cubic-bezier(.2,.8,.2,1), visibility 0s .45s; }
+  .phone .note.show { transform: none; visibility: visible; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+  .phone .note p { font-size: 14px; }
+
+  section { padding: 96px 0; }
+  .lime { background: var(--signal); }
+  .dark { background: var(--ink); color: var(--on-dark); }
+  .lime .lede, .lime li p { color: var(--ink); }
+  .dark .lede { color: var(--on-dark-muted); }
+  .split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+  .rows { margin-top: 36px; border-top: 1px solid; border-color: var(--line); }
+  .rows li { padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .lime .rows, .lime .rows li { border-color: var(--ink); }
+  .rows h3 { font-size: 19px; line-height: 1.35; letter-spacing: -0.015em; }
+  .rows p { margin-top: 4px; color: var(--soft); max-width: 520px; }
+
+  .alerts { display: grid; gap: 12px; max-width: 420px; width: 100%; justify-self: end; }
+  .alert-actions { background: #FFF; border-radius: 24px; overflow: hidden; font-weight: 600; }
+  .alert-actions li { padding: 14px 20px; }
+  .alert-actions li + li { border-top: 1px solid var(--line); }
+  .shot { max-width: 340px; width: 100%; justify-self: center; }
+  .shot img { width: 100%; height: auto; border-radius: 46px; }
+
+  /* esnemeler */
+  .stretch-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 16px; margin-top: 56px; }
+  .stretch svg { width: 100%; max-width: 200px; margin-bottom: 16px; }
+  .stretch h3 { hyphens: auto; overflow-wrap: break-word; font-size: 19px; line-height: 1.3; letter-spacing: -0.015em; }
+  .stretch p { color: var(--on-dark-muted); font-size: 15px; margin-top: 4px; }
+  .programs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 32px 64px; margin-top: 80px; padding-top: 48px; border-top: 1px solid var(--dark-line); }
+  .programs h3 { font-size: 34px; line-height: 1.15; letter-spacing: -0.035em; }
+  .programs > div p { color: var(--on-dark-muted); margin-top: 12px; }
+  .programs ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+  .programs li { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--dark-line); font-weight: 600; }
+  .programs li span { color: var(--on-dark-muted); font-weight: 400; font-size: 15px; white-space: nowrap; }
+
+  .compare { width: 100%; border-collapse: collapse; margin-top: 48px; }
+  .compare th, .compare td { text-align: left; padding: 18px 16px 18px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .compare thead th { font-size: 15px; color: var(--muted); font-weight: 600; padding-bottom: 12px; }
+  .compare tbody th { font-weight: 600; }
+  .compare td { color: var(--soft); }
+  .compare .us > * { background: var(--signal); color: var(--ink); font-weight: 700; border-bottom: 0; }
+  .compare .us > :first-child { border-radius: 16px 0 0 16px; padding-left: 16px; }
+  .compare .us > :last-child { border-radius: 0 16px 16px 0; }
+
+  .plans { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 16px; margin-top: 48px; }
+  .plan { border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
+  .plan h3 { font-size: 22px; letter-spacing: -0.02em; }
+  .plan .price { font: 700 44px/1.1 var(--mono); letter-spacing: -0.05em; margin-top: 16px; }
+  .plan .price small { font: 400 17px var(--sans); letter-spacing: 0; margin-left: 6px; }
+  .plan .also { margin-top: 8px; }
+  .plan ul { margin-top: 24px; }
+  .plan li { padding: 12px 0; border-top: 1px solid var(--line); }
+  .plan.premium { background: var(--ink); border-color: var(--ink); color: var(--on-dark); }
+  .plan.premium .price { color: var(--signal); }
+  .plan.premium .price small, .plan.premium .also { color: var(--on-dark-muted); }
+  .plan.premium li { border-color: var(--dark-line); }
+  .fine { font-size: 15px; color: var(--muted); margin-top: 16px; }
+
+  .faq { margin-top: 40px; border-top: 1px solid var(--line); }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary { cursor: pointer; list-style: none; padding: 20px 0; font-weight: 600; font-size: 19px; line-height: 1.35; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: ""; flex: none; width: 10px; height: 10px; margin-right: 4px; border: solid; border-width: 0 2px 2px 0; transform: translateY(-3px) rotate(45deg); }
+  .faq details[open] summary::after { transform: translateY(3px) rotate(225deg); }
+  .faq p { padding-bottom: 24px; color: var(--soft); max-width: 720px; }
+  #faq-section { padding-top: 0; }
+
+  .contact { margin-top: 32px; color: var(--on-dark-muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .contact a { color: var(--on-dark); font-weight: 600; }
+  .copy { font-size: 15px; font-weight: 600; min-height: 44px; padding: 0 16px; border: 1px solid var(--on-dark-muted); border-radius: 16px; background: transparent; color: var(--on-dark); }
+  .final .split { grid-template-columns: minmax(0, 1fr) 160px; }
+  .final .spine { padding: 0; justify-self: center; }
+  footer { background: var(--ink); color: var(--on-dark-muted); font-size: 15px; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 8px 24px; flex-wrap: wrap; padding-top: 20px; padding-bottom: 32px; }
+  footer .wrap::before { content: ""; flex: 0 0 100%; border-top: 1px solid var(--dark-line); margin-bottom: 12px; }
+  footer nav { display: flex; gap: 0 24px; flex-wrap: wrap; }
+  footer a { min-height: 44px; display: inline-flex; align-items: center; }
+
+  @media (max-width: 900px) {
+    section { padding: 72px 0; }
+    .hero { grid-template-columns: minmax(0, 1fr); padding-top: 16px; padding-bottom: 72px; }
+    .split { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+    .alerts { justify-self: center; }
+    .stretch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .programs { grid-template-columns: minmax(0, 1fr); margin-top: 64px; }
+    .plans { grid-template-columns: minmax(0, 1fr); }
+    .final .spine { display: none; }
+    .final .split { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .nav nav > a:not(.nav-cta) { display: none; }
+    .nav nav { gap: 8px; }
+    .lang { position: static; }
+    .lang ul { top: 64px; }
+    .btn { width: 100%; }
+    .programs ul { grid-template-columns: minmax(0, 1fr); }
+    .plan { padding: 24px 20px; }
+    .plan .price small { display: block; margin: 8px 0 0; line-height: 1.4; }
+    .compare, .compare tbody, .compare tr, .compare th, .compare td { display: block; }
+    .compare thead { display: none; }
+    .compare tr { padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .compare tbody th, .compare td { padding: 0; border: 0; }
+    .compare tbody th { margin-bottom: 6px; }
+    html:not([lang=en]) .stretch h3 { font-size: 17px; }
+    .compare td { display: grid; grid-template-columns: minmax(0, 148px) minmax(0, 1fr); gap: 8px; font-size: 15px; line-height: 1.6; }
+    .compare td::before { content: attr(data-label); font-weight: 400; }
+    .compare .us { background: var(--signal); border-radius: 16px; padding: 16px; border: 0; }
+    .compare .us > *, .compare .us > :first-child { background: none; padding: 0; border-radius: 0; }
+  }
+  @media (max-width: 350px) { .big { font-size: 68px; } html:not([lang=en]) h1 { font-size: calc(42px * var(--h1)); } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .spine i, .phone .note, .phone .note.show { transition: none; }
+  }
+</style>
+</head>
+<body style="--h1: 0.95; --h2: 0.8">
+<a class="skip" href="#main">Aller au contenu</a>
+
+<div class="wrap">
+  <header class="nav">
+    <a class="wordmark" href="/fr/" aria-label="Accueil Unhunch">unhunch</a>
+    <nav aria-label="Principal">
+      <a href="#stretches">Étirements</a>
+      <a href="#pricing">Tarifs</a>
+      <a href="#faq">Questions</a>
+      <details class="lang"><summary aria-label="Langue: Français">FR<svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 1l4 4 4-4"/></svg></summary><ul><li><a href="/" lang="en" hreflang="en">English</a></li><li><a href="/es/" lang="es" hreflang="es">Español</a></li><li><a href="/pt/" lang="pt-BR" hreflang="pt-BR">Português (BR)</a></li><li><a href="/de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/fr/" lang="fr" hreflang="fr" aria-current="page">Français</a></li><li><a href="/it/" lang="it" hreflang="it">Italiano</a></li><li><a href="/tr/" lang="tr" hreflang="tr">Türkçe</a></li></ul></details>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6837185633">Télécharger</a>
+    </nav>
+  </header>
+</div>
+
+<main id="main">
+  <div class="wrap hero">
+    <div>
+      <h1><span>Fini</span> <span class="mark">le dos voûté.</span></h1>
+      <p class="lede">Unhunch te rappelle de te tenir droit, te prévient quand tu restes trop longtemps sans bouger et te guide dans un étirement d’une minute. Juste avec ton téléphone. Sans montre ni AirPods.</p>
+      <div class="get"><a class="btn" href="https://apps.apple.com/app/id6837185633">Télécharger dans l’App Store <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg></a></div>
+      <p class="offer">Gratuit sur iPhone. L’abonnement annuel commence par 7 jours d’essai gratuit.<br>L’app est en anglais et en turc. Le français arrive avec la version 1.0.2.</p>
+    </div>
+
+    <div class="demo">
+      <div class="phone is-idle" id="phone" role="group" aria-label="Démo de l’écran Aujourd’hui : la colonne se courbe à mesure que tu restes sans bouger">
+        <div class="note" id="note" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" fill="#121412"/><circle cx="22" cy="10" r="4.5" fill="#C8F31D"/><g fill="#ECEDE7"><rect x="17" y="17" width="10" height="3" rx="1"/><rect x="16" y="22" width="12" height="3" rx="1"/><rect x="15" y="27" width="14" height="3" rx="1"/><rect x="14" y="32" width="16" height="3" rx="1"/></g></svg><div style="flex:1"><strong>Tu n’as pas bougé depuis un moment<span>maintenant</span></strong><p>Lève-toi et marche un peu. Même 2 minutes font la différence.</p></div></div>
+        <div class="today">
+          <div class="island" aria-hidden="true"></div>
+          <div class="t-head"><span class="wordmark">unhunch</span><span class="small">Aujourd’hui</span></div>
+          <div class="t-main">
+            <div class="t-count">
+              <div><p class="small"><b>Sans bouger</b></p><p class="big"><span id="mins">80</span><small>min</small></p></div>
+              <div aria-hidden="true"><div class="ruler"><i class="track"></i><i class="fill" id="fill"></i><i class="marker" id="marker"></i></div><div class="ruler-labels"><span>0</span><span>120 min</span></div></div>
+              <p class="status" id="status">Tout va bien. Encore 40 min.</p>
+            </div>
+            <div class="spine" id="spine" aria-hidden="true"></div>
+          </div>
+          <div class="t-actions">
+            <button class="t-up" type="button" id="gotup"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14V2M3 7l5-5 5 5"/></svg>Debout</button>
+            <a class="t-stretch" href="#stretches">S’étirer</a>
+          </div>
+          <p class="small"><b>À suivre</b></p>
+          <div class="t-list"><div class="t-row" id="stand"><span class="now">Là</span><span class="when if" id="when">14:06</span><span>Se lever et marcher</span><span class="small if">Si immobile</span></div>
+          <div class="t-row"><span class="when">15:00</span><span>Point posture</span><span class="small">Toutes les 2 h</span></div></div>
+        </div>
+      </div>
+      <p class="demo-note">Démo accélérée. Touche « Debout » pour redresser la colonne.</p>
+      <p class="sr" id="live" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <section class="lime" aria-labelledby="how">
+    <div class="wrap split">
+      <div>
+        <h2 id="how"><span>Un rappel pour bouger,</span> <span class="mark">seulement au travail</span></h2>
+        <ul class="rows">
+          <li><h3>Point posture à tes horaires</h3><p>Épaules en arrière, menton rentré, écran à hauteur des yeux. Seulement aux heures que tu choisis.</p></li>
+          <li><h3>Des alertes pour te lever</h3><p>Le capteur de mouvement de ton téléphone repère quand tu restes longtemps sans bouger.</p></li>
+          <li><h3>Déjà marché ? L’alerte attend</h3><p>Dès que tu marches, le compteur repart tout seul. Pas de rappel pour rien.</p></li>
+        </ul>
+      </div>
+      <div class="alerts">
+        <div class="note"><svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" fill="#121412"/><circle cx="22" cy="10" r="4.5" fill="#C8F31D"/><g fill="#ECEDE7"><rect x="17" y="17" width="10" height="3" rx="1"/><rect x="16" y="22" width="12" height="3" rx="1"/><rect x="15" y="27" width="14" height="3" rx="1"/><rect x="14" y="32" width="16" height="3" rx="1"/></g></svg><div style="flex:1"><strong>Point posture<span>13:00</span></strong><p>Dos droit, écran à hauteur des yeux, pieds au sol ?</p></div></div>
+        <div class="note"><svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" fill="#121412"/><circle cx="22" cy="10" r="4.5" fill="#C8F31D"/><g fill="#ECEDE7"><rect x="17" y="17" width="10" height="3" rx="1"/><rect x="16" y="22" width="12" height="3" rx="1"/><rect x="15" y="27" width="14" height="3" rx="1"/><rect x="14" y="32" width="16" height="3" rx="1"/></g></svg><div style="flex:1"><strong>Tu n’as pas bougé depuis un moment<span>maintenant</span></strong><p>Lève-toi et marche un peu. Même 2 minutes font la différence.</p></div></div>
+        <ul class="alert-actions" aria-label="Options de la notification"><li>S’étirer 1 min</li><li>Je suis debout</li><li>Rappeler dans 15 min</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="minute">
+    <div class="wrap split">
+      <div class="phone shot"><img src="../screen-stretch-fr.webp" width="724" height="1574" loading="lazy" alt="Rentrer le menton dans l’app : figure animée, étape 3 sur 6, compte à rebours et étape suivante"></div>
+      <div>
+        <h2 id="minute"><span>Puis un étirement</span> <span class="mark">d’une minute</span></h2>
+        <p class="lede">Chaque rappel peut ouvrir un étirement court et guidé. Une figure animée montre chaque mouvement, un minuteur compte pour toi et une vibration t’indique quand changer.</p>
+        <ul class="rows">
+          <li><h3>À ton bureau</h3><p>Beaucoup d’exercices se font assis. Sans tapis, sans matériel, sans te changer.</p></li>
+          <li><h3>Pensé pour tes zones sensibles</h3><p>Indique à Unhunch les zones qui comptent pour toi, il construit ton plan autour.</p></li>
+          <li><h3>Ta semaine en un coup d’œil</h3><p>Ta série, un rapport hebdomadaire et une question rapide chaque soir sur ton ressenti.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark" aria-labelledby="stretches">
+    <div class="wrap">
+      <h2 id="stretches"><span class="mark">40 étirements</span> <span>pour ceux qui restent assis</span></h2>
+      <p class="lede">Nuque, épaules, dos, hanches, jambes, poignets et yeux, plus la respiration. 15 sont gratuits.</p>
+      <ul class="stretch-grid">
+        <li class="stretch"><svg viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,190 180,190" stroke="#3A3F39" stroke-width="2"/><polyline points="70,92 70,144 124,144" stroke="#3A3F39" stroke-width="4"/><polyline points="74,144 74,188" stroke="#3A3F39" stroke-width="4"/><polyline points="120,144 120,188" stroke="#3A3F39" stroke-width="4"/><path d="M92 8V186" stroke="#C8F31D" stroke-width="1.5" stroke-dasharray="4 6"/><polyline points="90,138 132,138 134,182" stroke="#ECEDE7" stroke-width="6"></polyline><path d="M90,138 Q90,108 92,78" stroke="#ECEDE7" stroke-width="6"><animate attributeName="d" dur="3200ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="M90,138 Q90,108 98,78;M90,138 Q90,108 92,78;M90,138 Q90,108 92,78;M90,138 Q90,108 98,78;M90,138 Q90,108 98,78"/></path><polyline points="92,78 94,84" stroke="#ECEDE7" stroke-width="6"><animate attributeName="points" dur="3200ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="98,78 94,84;92,78 94,84;92,78 94,84;98,78 94,84;98,78 94,84"/></polyline><polyline points="94,84 100,110 120,120" stroke="#ECEDE7" stroke-width="6"></polyline><polyline points="92,78 92,50" stroke="#ECEDE7" stroke-width="6"><animate attributeName="points" dur="3200ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="98,78 112,56;92,78 92,50;92,78 92,50;98,78 112,56;98,78 112,56"/></polyline><circle cx="92" cy="50" r="16" fill="#C8F31D" stroke="#ECEDE7" stroke-width="5"><animate attributeName="cx" dur="3200ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="112;92;92;112;112"/><animate attributeName="cy" dur="3200ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="56;50;50;56;56"/></circle></svg><h3>Rentrer le menton</h3><p>Nuque · 28 s</p></li>
+        <li class="stretch"><svg viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,190 180,190" stroke="#3A3F39" stroke-width="2"/><polyline points="74,146 126,146" stroke="#3A3F39" stroke-width="4"/><polyline points="90,138 100,136 110,138" stroke="#ECEDE7" stroke-width="6"></polyline><polyline points="90,138 86,152 84,186" stroke="#ECEDE7" stroke-width="6"></polyline><polyline points="110,138 114,152 116,186" stroke="#ECEDE7" stroke-width="6"></polyline><path d="M100,136 Q100,108 100,78" stroke="#ECEDE7" stroke-width="6"></path><polyline points="78,86 100,78 122,86" stroke="#ECEDE7" stroke-width="6"></polyline><polyline points="78,86 72,112 78,136" stroke="#ECEDE7" stroke-width="6"><animate attributeName="points" dur="4400ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="78,86 70,114 70,142;78,86 72,112 78,136;78,86 72,112 78,136;78,86 70,114 70,142;78,86 70,114 70,142"/></polyline><polyline points="122,86 130,114 130,142" stroke="#ECEDE7" stroke-width="6"><animate attributeName="points" dur="4400ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="122,86 128,112 122,136;122,86 130,114 130,142;122,86 130,114 130,142;122,86 128,112 122,136;122,86 128,112 122,136"/></polyline><polyline points="100,78 114,58" stroke="#ECEDE7" stroke-width="6"><animate attributeName="points" dur="4400ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="100,78 86,58;100,78 114,58;100,78 114,58;100,78 86,58;100,78 86,58"/></polyline><circle cx="114" cy="58" r="16" fill="#C8F31D" stroke="#ECEDE7" stroke-width="5"><animate attributeName="cx" dur="4400ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="86;114;114;86;86"/></circle></svg><h3>Étirement latéral de la nuque</h3><p>Nuque · 42 s</p></li>
+        <li class="stretch"><svg viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,190 180,190" stroke="#3A3F39" stroke-width="2"/><polyline points="70,92 70,144 124,144" stroke="#3A3F39" stroke-width="4"/><polyline points="74,144 74,188" stroke="#3A3F39" stroke-width="4"/><polyline points="120,144 120,188" stroke="#3A3F39" stroke-width="4"/><polyline points="90,138 132,138 134,182" stroke="#ECEDE7" stroke-width="6"></polyline><path d="M90,138 Q95,106 94,78" stroke="#ECEDE7" stroke-width="6"><animate attributeName="d" dur="3000ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="M90,138 Q90,108 94,78;M90,138 Q95,106 94,78;M90,138 Q95,106 94,78;M90,138 Q90,108 94,78;M90,138 Q90,108 94,78"/></path><polyline points="94,78 90,85" stroke="#ECEDE7" stroke-width="6"><animate attributeName="points" dur="3000ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="94,78 94,84;94,78 90,85;94,78 90,85;94,78 94,84;94,78 94,84"/></polyline><polyline points="90,85 78,108 100,98" stroke="#ECEDE7" stroke-width="10"><animate attributeName="points" dur="3000ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="94,84 104,110 126,100;90,85 78,108 100,98;90,85 78,108 100,98;94,84 104,110 126,100;94,84 104,110 126,100"/></polyline><polyline points="90,85 78,108 100,98" stroke="#C8F31D" stroke-width="6"><animate attributeName="points" dur="3000ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="94,84 104,110 126,100;90,85 78,108 100,98;90,85 78,108 100,98;94,84 104,110 126,100;94,84 104,110 126,100"/></polyline><polyline points="94,78 98,52" stroke="#ECEDE7" stroke-width="6"></polyline><circle cx="98" cy="52" r="16" fill="#121412" stroke="#ECEDE7" stroke-width="5"></circle></svg><h3>Serrer les omoplates</h3><p>Dos · 31 s</p></li>
+        <li class="stretch"><svg viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,190 180,190" stroke="#3A3F39" stroke-width="2"/><polyline points="74,146 126,146" stroke="#3A3F39" stroke-width="4"/><polyline points="90,138 100,136 110,138" stroke="#ECEDE7" stroke-width="6"></polyline><polyline points="90,138 86,152 84,186" stroke="#ECEDE7" stroke-width="6"></polyline><polyline points="110,138 114,152 116,186" stroke="#ECEDE7" stroke-width="6"></polyline><path d="M100,136 Q100,108 100,78" stroke="#ECEDE7" stroke-width="6"></path><polyline points="76,90 100,78 124,90" stroke="#ECEDE7" stroke-width="6"><animate attributeName="points" dur="2400ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="78,76 100,78 122,76;76,90 100,78 124,90;76,90 100,78 124,90;78,76 100,78 122,76;78,76 100,78 122,76"/></polyline><polyline points="76,90 71,116 77,140" stroke="#ECEDE7" stroke-width="10"><animate attributeName="points" dur="2400ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="78,76 72,102 78,126;76,90 71,116 77,140;76,90 71,116 77,140;78,76 72,102 78,126;78,76 72,102 78,126"/></polyline><polyline points="76,90 71,116 77,140" stroke="#C8F31D" stroke-width="6"><animate attributeName="points" dur="2400ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="78,76 72,102 78,126;76,90 71,116 77,140;76,90 71,116 77,140;78,76 72,102 78,126;78,76 72,102 78,126"/></polyline><polyline points="124,90 129,116 123,140" stroke="#ECEDE7" stroke-width="10"><animate attributeName="points" dur="2400ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="122,76 128,102 122,126;124,90 129,116 123,140;124,90 129,116 123,140;122,76 128,102 122,126;122,76 128,102 122,126"/></polyline><polyline points="124,90 129,116 123,140" stroke="#C8F31D" stroke-width="6"><animate attributeName="points" dur="2400ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="122,76 128,102 122,126;124,90 129,116 123,140;124,90 129,116 123,140;122,76 128,102 122,126;122,76 128,102 122,126"/></polyline><polyline points="100,78 100,52" stroke="#ECEDE7" stroke-width="6"></polyline><circle cx="100" cy="52" r="16" fill="#121412" stroke="#ECEDE7" stroke-width="5"></circle></svg><h3>Rotations des épaules</h3><p>Épaules · 37 s</p></li>
+        <li class="stretch"><svg viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,190 180,190" stroke="#3A3F39" stroke-width="2"/><polyline points="94,108 96,148 96,186" stroke="#ECEDE7" stroke-width="6"></polyline><path d="M94,108 Q98,80 94,56" stroke="#ECEDE7" stroke-width="6"><animate attributeName="d" dur="3800ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="M94,108 Q93,82 94,56;M94,108 Q98,80 94,56;M94,108 Q98,80 94,56;M94,108 Q93,82 94,56;M94,108 Q93,82 94,56"/></path><polyline points="94,56 94,62" stroke="#ECEDE7" stroke-width="6"></polyline><polyline points="94,62 74,82 62,100" stroke="#ECEDE7" stroke-width="10"><animate attributeName="points" dur="3800ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="94,62 84,86 82,110;94,62 74,82 62,100;94,62 74,82 62,100;94,62 84,86 82,110;94,62 84,86 82,110"/></polyline><polyline points="94,62 74,82 62,100" stroke="#C8F31D" stroke-width="6"><animate attributeName="points" dur="3800ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="94,62 84,86 82,110;94,62 74,82 62,100;94,62 74,82 62,100;94,62 84,86 82,110;94,62 84,86 82,110"/></polyline><polyline points="94,56 98,28" stroke="#ECEDE7" stroke-width="6"><animate attributeName="points" dur="3800ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="94,56 96,30;94,56 98,28;94,56 98,28;94,56 96,30;94,56 96,30"/></polyline><circle cx="98" cy="28" r="16" fill="#121412" stroke="#ECEDE7" stroke-width="5"><animate attributeName="cx" dur="3800ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="96;98;98;96;96"/><animate attributeName="cy" dur="3800ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="30;28;28;30;30"/></circle></svg><h3>Ouverture de la poitrine</h3><p>Épaules · 51 s</p></li>
+        <li class="stretch"><svg viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,190 180,190" stroke="#3A3F39" stroke-width="2"/><polyline points="70,92 70,144 124,144" stroke="#3A3F39" stroke-width="4"/><polyline points="74,144 74,188" stroke="#3A3F39" stroke-width="4"/><polyline points="120,144 120,188" stroke="#3A3F39" stroke-width="4"/><polyline points="90,138 132,138 134,182" stroke="#ECEDE7" stroke-width="6"></polyline><path d="M90,138 Q70,104 100,82" stroke="#ECEDE7" stroke-width="10"><animate attributeName="d" dur="4200ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="M90,138 Q102,106 96,76;M90,138 Q70,104 100,82;M90,138 Q70,104 100,82;M90,138 Q102,106 96,76;M90,138 Q102,106 96,76"/></path><path d="M90,138 Q70,104 100,82" stroke="#C8F31D" stroke-width="6"><animate attributeName="d" dur="4200ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="M90,138 Q102,106 96,76;M90,138 Q70,104 100,82;M90,138 Q70,104 100,82;M90,138 Q102,106 96,76;M90,138 Q102,106 96,76"/></path><polyline points="100,82 100,88" stroke="#ECEDE7" stroke-width="6"><animate attributeName="points" dur="4200ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="96,76 97,82;100,82 100,88;100,82 100,88;96,76 97,82;96,76 97,82"/></polyline><polyline points="100,88 116,110 130,134" stroke="#ECEDE7" stroke-width="6"><animate attributeName="points" dur="4200ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="97,82 114,106 130,134;100,88 116,110 130,134;100,88 116,110 130,134;97,82 114,106 130,134;97,82 114,106 130,134"/></polyline><polyline points="100,82 116,74" stroke="#ECEDE7" stroke-width="6"><animate attributeName="points" dur="4200ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="96,76 104,50;100,82 116,74;100,82 116,74;96,76 104,50;96,76 104,50"/></polyline><circle cx="116" cy="74" r="16" fill="#121412" stroke="#ECEDE7" stroke-width="5"><animate attributeName="cx" dur="4200ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="104;116;116;104;104"/><animate attributeName="cy" dur="4200ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="50;74;74;50;50"/></circle></svg><h3>Chat-vache assis</h3><p>Dos · 38 s</p></li>
+        <li class="stretch"><svg viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,190 180,190" stroke="#3A3F39" stroke-width="2"/><polyline points="98,124 132,146 132,186" stroke="#ECEDE7" stroke-width="10"><animate attributeName="points" dur="4000ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="94,112 124,146 126,186;98,124 132,146 132,186;98,124 132,146 132,186;94,112 124,146 126,186;94,112 124,146 126,186"/></polyline><polyline points="98,124 132,146 132,186" stroke="#C8F31D" stroke-width="6"><animate attributeName="points" dur="4000ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="94,112 124,146 126,186;98,124 132,146 132,186;98,124 132,146 132,186;94,112 124,146 126,186;94,112 124,146 126,186"/></polyline><polyline points="98,124 76,170 52,186" stroke="#ECEDE7" stroke-width="10"><animate attributeName="points" dur="4000ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="94,112 72,152 54,186;98,124 76,170 52,186;98,124 76,170 52,186;94,112 72,152 54,186;94,112 72,152 54,186"/></polyline><polyline points="98,124 76,170 52,186" stroke="#C8F31D" stroke-width="6"><animate attributeName="points" dur="4000ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="94,112 72,152 54,186;98,124 76,170 52,186;98,124 76,170 52,186;94,112 72,152 54,186;94,112 72,152 54,186"/></polyline><path d="M98,124 Q95,94 96,68" stroke="#ECEDE7" stroke-width="6"><animate attributeName="d" dur="4000ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="M94,112 Q93,82 94,56;M98,124 Q95,94 96,68;M98,124 Q95,94 96,68;M94,112 Q93,82 94,56;M94,112 Q93,82 94,56"/></path><polyline points="96,68 96,74" stroke="#ECEDE7" stroke-width="6"><animate attributeName="points" dur="4000ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="94,56 94,62;96,68 96,74;96,68 96,74;94,56 94,62;94,56 94,62"/></polyline><polyline points="96,74 100,98 106,122" stroke="#ECEDE7" stroke-width="6"><animate attributeName="points" dur="4000ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="94,62 96,88 102,112;96,74 100,98 106,122;96,74 100,98 106,122;94,62 96,88 102,112;94,62 96,88 102,112"/></polyline><polyline points="96,68 98,42" stroke="#ECEDE7" stroke-width="6"><animate attributeName="points" dur="4000ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="94,56 96,30;96,68 98,42;96,68 98,42;94,56 96,30;94,56 96,30"/></polyline><circle cx="98" cy="42" r="16" fill="#121412" stroke="#ECEDE7" stroke-width="5"><animate attributeName="cx" dur="4000ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="96;98;98;96;96"/><animate attributeName="cy" dur="4000ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="30;42;42;30;30"/></circle></svg><h3>Étirement des fléchisseurs de hanche</h3><p>Hanches · 52 s</p></li>
+        <li class="stretch"><svg viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,190 180,190" stroke="#3A3F39" stroke-width="2"/><polyline points="70,92 70,144 124,144" stroke="#3A3F39" stroke-width="4"/><polyline points="74,144 74,188" stroke="#3A3F39" stroke-width="4"/><polyline points="120,144 120,188" stroke="#3A3F39" stroke-width="4"/><polyline points="90,138 132,138 134,182" stroke="#ECEDE7" stroke-width="6"></polyline><path d="M90,138 Q90,108 94,78" stroke="#ECEDE7" stroke-width="6"></path><polyline points="94,78 94,84" stroke="#ECEDE7" stroke-width="6"></polyline><polyline points="94,84 118,88 144,90" stroke="#ECEDE7" stroke-width="10"></polyline><polyline points="94,84 118,88 144,90" stroke="#C8F31D" stroke-width="6"></polyline><polyline points="144,90 152,104" stroke="#ECEDE7" stroke-width="10"><animate attributeName="points" dur="3000ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="144,90 154,78;144,90 152,104;144,90 152,104;144,90 154,78;144,90 154,78"/></polyline><polyline points="144,90 152,104" stroke="#C8F31D" stroke-width="6"><animate attributeName="points" dur="3000ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="144,90 154,78;144,90 152,104;144,90 152,104;144,90 154,78;144,90 154,78"/></polyline><polyline points="94,78 98,52" stroke="#ECEDE7" stroke-width="6"></polyline><circle cx="98" cy="52" r="16" fill="#121412" stroke="#ECEDE7" stroke-width="5"></circle></svg><h3>Étirement des poignets</h3><p>Poignets · 70 s</p></li>
+      </ul>
+      <div class="programs">
+        <div><h3>10 programmes courts</h3><p>Quelques minutes par jour pendant cinq ou sept jours. Les 2 premiers jours de chacun sont gratuits.</p></div>
+        <ul>
+          <li>7 jours contre le « text neck »</li>
+          <li>5 jours pour le bas du dos et les hanches</li>
+          <li>5 jours d’exercices en réunion</li>
+          <li>5 jours pour souffler des écrans</li>
+          <li>5 jours pour les mains au clavier</li>
+          <li>5 jours pour les jambes au bureau</li>
+          <li>5 jours : épaules tendues, souffle calme</li>
+          <li>5 jours au bureau debout</li>
+          <li>5 jours pour les longs trajets</li>
+          <li>5 jours d’énergie pour l’après-midi</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="why">
+    <div class="wrap">
+      <h2 id="why"><span>Fonctionne avec le téléphone</span> <span class="mark">que tu as déjà</span></h2>
+      <table class="compare">
+        <thead><tr><th scope="col">Option</th><th scope="col">Ce qu’il faut</th><th scope="col">Sait si tu as bougé</th><th scope="col">Te dit quoi faire</th></tr></thead>
+        <tbody>
+          <tr class="us"><th scope="row">Unhunch</th><td data-label="Ce qu’il faut">Ton téléphone</td><td data-label="Sait si tu as bougé">Oui</td><td data-label="Te dit quoi faire">Étirement guidé d’une minute</td></tr>
+          <tr><th scope="row">Correcteurs de posture à porter</th><td data-label="Ce qu’il faut">Un appareil dans le dos</td><td data-label="Sait si tu as bougé">Posture seulement</td><td data-label="Te dit quoi faire">Vibre</td></tr>
+          <tr><th scope="row">Apps de posture pour AirPods</th><td data-label="Ce qu’il faut">Des écouteurs compatibles, portés</td><td data-label="Sait si tu as bougé">Inclinaison de la tête</td><td data-label="Te dit quoi faire">Une alerte</td></tr>
+          <tr><th scope="row">Apps à minuteur</th><td data-label="Ce qu’il faut">Ton téléphone</td><td data-label="Sait si tu as bougé">Non, heure fixe</td><td data-label="Te dit quoi faire">Souvent rien</td></tr>
+          <tr><th scope="row">Rappels de montre connectée</th><td data-label="Ce qu’il faut">Une montre</td><td data-label="Sait si tu as bougé">Oui</td><td data-label="Te dit quoi faire">« Lève-toi »</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="lime" aria-labelledby="private">
+    <div class="wrap split">
+      <div>
+        <h2 id="private"><span>Aucun compte.</span> <span class="mark">Tes pas restent</span> <span class="mark" style="margin-top:4px">sur ton téléphone.</span></h2>
+      </div>
+      <ul class="rows" style="margin-top:0">
+        <li><h3>Ni inscription ni mot de passe</h3></li>
+        <li><h3>Le mouvement est lu sur ton appareil</h3></li>
+        <li><h3>Ni pub ni vente de données</h3></li>
+        <li><p>Ce que nous recevons et comment désactiver les statistiques d’utilisation : tout est dans la <a href="/privacy">politique de confidentialité (en anglais)</a>.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="pricing">
+    <div class="wrap">
+      <h2 id="pricing"><span>Commence gratuitement.</span> <span>Premium, si tu en veux plus.</span></h2>
+      <div class="plans">
+        <div class="plan">
+          <h3>Gratuit</h3>
+          <p class="price">0 $</p>
+          <ul>
+            <li>15 étirements guidés</li>
+            <li>Les 2 premiers jours de chaque programme</li>
+            <li>Point posture toutes les 2 heures</li>
+            <li>Alerte pour te lever après 2 heures sans bouger</li>
+            <li>4 thèmes et une option de texte plus lisible</li>
+          </ul>
+        </div>
+        <div class="plan premium">
+          <h3>Premium</h3>
+          <p class="price">24,99 $<small>par an, après 7 jours d’essai gratuit</small></p>
+          <p class="also">Ou 4,99 $ par mois, ou 39,99 $ une seule fois, à vie.</p>
+          <ul>
+            <li>Les 40 étirements</li>
+            <li>Tous les jours des 10 programmes</li>
+            <li>Des rappels dès toutes les 30 minutes</li>
+            <li>Ton propre délai avant de te lever</li>
+            <li>Les 11 thèmes</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">Prix en dollars américains. L’App Store affiche le prix dans ta devise.</p>
+    </div>
+  </section>
+
+  <section id="faq-section" aria-labelledby="faq">
+    <div class="wrap">
+      <h2 id="faq">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Faut-il des AirPods, une montre ou un autre appareil ?</summary>
+          <p>Non. Unhunch utilise le capteur de mouvement de ton téléphone et des rappels programmés. Rien d’autre à acheter ni à porter.</p>
+        </details>
+        <details>
+          <summary>Comment l’app sait-elle que je suis resté assis ?</summary>
+          <p>Ton téléphone remarque quand il n’a pas bougé avec toi depuis un moment. Quand tu marches, le compteur repart à zéro. Tu peux aussi toucher « Debout ».</p>
+        </details>
+        <details>
+          <summary>Vais-je être inondé de notifications ?</summary>
+          <p>Les rappels arrivent seulement pendant les heures de travail que tu choisis, toutes les 2 heures au départ. Avec Premium, tu peux changer la fréquence. Le week-end est désactivé par défaut.</p>
+        </details>
+        <details>
+          <summary>Que deviennent mes données ?</summary>
+          <p>Ton activité et tes statistiques restent sur ton téléphone, sans compte à créer. Sauf si tu le désactives dans les réglages, l’app envoie des statistiques d’utilisation et des rapports de plantage anonymes (stockés dans l’UE) pour nous aider à l’améliorer. Sur iPhone, si les alertes pour te lever sont activées, notre serveur conserve aussi un jeton de notification et tes horaires de travail, pour que ton téléphone puisse vérifier en arrière-plan si tu as marché. Voir la <a href="/privacy">politique de confidentialité (en anglais)</a>.</p>
+        </details>
+        <details>
+          <summary>En quelles langues l’app est-elle disponible ?</summary>
+          <p>Anglais et turc. Le français, l’espagnol, le portugais du Brésil, l’allemand et l’italien arrivent avec la version 1.0.2. L’app suit la langue de ton iPhone.</p>
+        </details>
+        <details>
+          <summary>Est-ce un avis médical ?</summary>
+          <p>Non. Unhunch est une app de bien-être général, pas un dispositif ni un traitement médical. Si quelque chose fait mal, arrête et parles-en à un professionnel.</p>
+        </details>
+        <details>
+          <summary>Comment vous contacter ?</summary>
+          <p>Écris à <a href="mailto:hello@getunhunch.com">hello@getunhunch.com</a>. Questions, bugs et idées sont les bienvenus. Nous répondons en général sous deux jours ouvrés, en anglais ou en turc.</p>
+        </details>
+        <details>
+          <summary>Où la télécharger ?</summary>
+          <p>Unhunch est dans l’<a href="https://apps.apple.com/app/id6837185633">App Store</a> pour iPhone. La version Android viendra plus tard.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark final" aria-labelledby="final">
+    <div class="wrap split">
+      <div>
+        <h2 id="final"><span>De petits gestes,</span> <span class="mark">chaque jour de travail</span></h2>
+        <div class="get"><a class="btn signal" href="https://apps.apple.com/app/id6837185633">Télécharger dans l’App Store <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg></a></div>
+        <p class="contact" id="contact">Une question, un bug, une idée ? Écris à <a href="mailto:hello@getunhunch.com">hello@getunhunch.com</a> <button type="button" class="copy" data-copy="hello@getunhunch.com">Copier</button></p>
+      </div>
+      <div class="spine" id="spine-straight" aria-hidden="true"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Unhunch</span>
+    <nav aria-label="Informations légales">
+      <a href="/privacy">Confidentialité (en anglais)</a>
+      <a href="/terms">Conditions (en anglais)</a>
+      <a href="/support">Aide (en anglais)</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+const TEXT = {"past":"Limite dépassée. Lève-toi.","drift":"Tu te voûtes. Encore {min} min.","ok":"Tout va bien. Encore {min} min.","say":{"past":"Limite dépassée après 2 heures sans bouger.","drift":"La colonne commence à se courber.","ok":"La colonne est de nouveau droite."},"later":"16:06","copy":"Copier","copied":"Copié"};
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var v = b.getAttribute('data-copy');
+    var done = function () { b.textContent = TEXT.copied; setTimeout(function () { b.textContent = TEXT.copy; }, 1800); };
+    var fallback = function () {
+      var ta = document.createElement('textarea'); ta.value = v; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+      try { if (document.execCommand('copy')) done(); } catch (e) {}
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(v).then(done, fallback); else fallback();
+  });
+});
+// Dil menüsü dışarı tıklanınca ya da Esc ile kapansın
+(function () {
+  const menu = document.querySelector('.lang');
+  document.addEventListener('click', function (e) { if (!menu.contains(e.target)) menu.open = false; });
+  menu.addEventListener('keydown', function (e) { if (e.key === 'Escape') { menu.open = false; menu.firstElementChild.focus(); } });
+})();
+// Hareketi azalt açıksa figürler dursun
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.stretch animate').forEach(function (a) { a.remove(); });
+}
+// Uygulamadaki omurga (src/components/Spine.tsx, scale 0.9)
+function drawSpine(el, bend) {
+  if (!el.children.length) {
+    for (let i = -1; i < 13; i++) {
+      const v = document.createElement('i');
+      if (i < 0) v.className = 'head'; else v.style.width = (28 + i * 1.6) * 0.9 + 'px';
+      el.appendChild(v);
+    }
+  }
+  Array.from(el.children).forEach(function (v, n) {
+    const s = n ? Math.sin(Math.PI * ((n - 1) / 12) * 0.85 + 0.25) : 0;
+    v.style.transform = 'translateX(' + Math.round(bend * (n ? 22 * s : 28) * 0.9) + 'px)';
+    if (n) v.style.backgroundColor = bend >= 0.75 && s > 0.75 ? 'var(--signal)' : '';
+  });
+}
+drawSpine(document.getElementById('spine-straight'), 0);
+(function todayDemo() {
+  const $ = function (id) { return document.getElementById(id); };
+  const LIMIT = 120, MAX = 124;
+  let mins = 80, state = '', hide;
+
+  function render() {
+    const bend = mins / LIMIT, left = LIMIT - mins;
+    const pct = Math.min(bend, 1) * 100 + '%';
+    const next = left <= 0 ? 'past' : bend >= 0.75 ? 'drift' : 'ok';
+    $('mins').textContent = mins;
+    $('fill').style.width = pct;
+    $('marker').style.left = pct;
+    $('marker').style.background = next === 'ok' ? '' : 'var(--signal)';
+    $('status').textContent = TEXT[next].replace('{min}', left);
+    drawSpine($('spine'), bend);
+    if (next === state) return;
+    // Ekran okuyucu yalnızca durum değişince konuşsun
+    if (state) $('live').textContent = TEXT.say[next];
+    state = next;
+    $('phone').className = 'phone ' + (next === 'past' ? 'is-past' : 'is-idle');
+    if (next === 'past') $('stand').style.order = 0;
+    clearTimeout(hide);
+    $('note').classList.toggle('show', next === 'past');
+    if (next === 'past') hide = setTimeout(function () { $('note').classList.remove('show'); }, 6000);
+  }
+  $('gotup').addEventListener('click', function () {
+    mins = 0;
+    // Saat 2:06'da kalkıldı: yeni uyarı 4:06'da, postür kontrolü (3:00) artık daha yakın
+    $('when').textContent = TEXT.later;
+    $('stand').style.order = 1;
+    render();
+  });
+  render();
+  setInterval(function () { if (!document.hidden && mins < MAX) { mins += 1; render(); } }, 400);
+})();
+</script>
+</body>
+</html>
