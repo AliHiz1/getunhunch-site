@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unhunch — Posture nudges &amp; 1-minute desk stretches</title>
+<title>Unhunch: posture reminder and 1-minute desk stretches</title>
 <meta name="description" content="Unhunch nudges you to fix your posture and get up when you've been still too long, then guides a one-minute stretch. Phone only, no wearables. Free on iPhone.">
-<meta property="og:title" content="Unhunch — Undo the desk hunch">
+<meta property="og:title" content="Unhunch: undo the desk hunch">
 <meta property="og:description" content="Posture nudges and one-minute desk stretches. Phone only, no wearables.">
 <meta property="og:type" content="website">
 <!-- Alan adı farklıysa bu iki adresi güncelle (og:image tam adres olmalı) -->
@@ -24,160 +24,204 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #ECEDE7;
-    --ink: #121412;
-    --muted: #4F544D;
-    --soft: #3A3F39;
-    --line: #C9CBC2;
-    --signal: #C8F31D;
-    --dark-line: #2A2E29;
-    --on-dark: #ECEDE7;
-    --on-dark-muted: #A9AEA5;
+    --bg: #ECEDE7; --ink: #121412; --muted: #4F544D; --soft: #3A3F39; --line: #C9CBC2; --signal: #C8F31D;
+    --dark-line: #3A3F39; --on-dark: #ECEDE7; --on-dark-muted: #A9AEA5;
     --sans: 'Instrument Sans', system-ui, -apple-system, sans-serif;
     --mono: 'JetBrains Mono', ui-monospace, monospace;
-    --wrap: 1120px;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
-  a { color: var(--ink); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
   img, svg { display: block; }
-  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
-  .label { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-  .mono { font-family: var(--mono); }
-  .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--bg); padding: 10px 14px; border-radius: 10px; z-index: 10; }
+  h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--bg); padding: 12px 16px; border-radius: 16px; z-index: 10; }
   .skip:focus { left: 8px; }
-  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 
-  /* nav */
-  .nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
-  .wordmark { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 20px; letter-spacing: -0.02em; text-decoration: none; }
-  .wordmark::before { content: ""; width: 4px; height: 20px; border-radius: 2px; background: var(--ink); }
-  .nav-cta { font-weight: 600; font-size: 15px; text-decoration: none; border: 2px solid var(--ink); border-radius: 12px; padding: 10px 14px; min-height: 44px; display: inline-flex; align-items: center; }
-  .nav-cta:hover { background: var(--ink); color: var(--bg); }
+  h1, h2 { font-weight: 700; letter-spacing: -0.045em; text-wrap: balance; }
+  h1 { font-size: clamp(50px, 7.2vw, 92px); line-height: 1.06; }
+  h2 { font-size: clamp(36px, 5vw, 60px); line-height: 1.1; }
+  h1 span, h2 span { display: block; width: fit-content; }
+  h1 .mark, h2 .mark { background: var(--signal); color: var(--ink); border-radius: 8px; padding: 0 0.17em 0.05em; margin-left: -0.17em; }
+  .lime .mark { background: var(--ink); color: var(--signal); }
+  .lede { font-size: 19px; line-height: 1.5; color: var(--soft); max-width: 500px; margin-top: 24px; text-wrap: pretty; }
+
+  .btn {
+    min-height: 56px; border-radius: 16px; border: 2px solid var(--ink); background: var(--ink); color: var(--bg);
+    font-weight: 700; padding: 0 24px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  }
+  .btn svg { color: var(--signal); }
+  .btn:hover { background: #2A2E29; }
+  .btn.signal { background: var(--signal); border-color: var(--signal); color: var(--ink); }
+  .btn.signal svg { color: var(--ink); }
+  .btn.signal:hover { background: #D6FA4B; }
+
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; }
+  .wordmark { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; font-size: 22px; letter-spacing: -0.03em; text-decoration: none; }
+  .wordmark::before { content: ""; width: 4px; height: 22px; border-radius: 2px; background: currentColor; }
+  .nav nav { display: flex; align-items: center; gap: 28px; font-size: 15px; font-weight: 600; }
+  .nav nav a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; }
+  .nav nav a:not(.nav-cta):hover { text-decoration: underline; text-underline-offset: 4px; }
+  .nav .nav-cta { border: 2px solid var(--ink); border-radius: 16px; padding: 0 16px; }
+  .nav .nav-cta:hover { background: var(--ink); color: var(--bg); }
 
   /* hero */
-  .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: center; padding: 40px 0 72px; }
-  h1 { font-size: clamp(48px, 8vw, 96px); line-height: 0.92; letter-spacing: -0.045em; margin: 14px 0 0; font-weight: 700; }
-  .lede { font-size: 19px; line-height: 1.45; color: var(--soft); max-width: 520px; margin: 22px 0 0; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-top: 32px; padding-bottom: 96px; }
+  .get { margin-top: 32px; }
+  .offer { margin-top: 16px; font-size: 15px; color: var(--muted); }
+  .demo { justify-self: center; width: 100%; max-width: 366px; }
+  .demo-note { margin-top: 16px; font-size: 15px; color: var(--muted); text-align: center; }
+  .phone { position: relative; padding: 10px; border-radius: 56px; background: var(--ink); overflow: hidden; }
 
-  .form { margin-top: 28px; max-width: 520px; }
-  .form-row { display: flex; gap: 8px; flex-wrap: wrap; }
-  .form label { display: block; margin-bottom: 8px; }
-  .form input[type=email] {
-    flex: 1 1 240px; min-height: 56px; border-radius: 14px; border: 2px solid var(--ink); background: transparent;
-    padding: 0 16px; font: 500 17px var(--sans); color: var(--ink);
-  }
-  .form input::placeholder { color: #6A6F67; }
-  .btn {
-    min-height: 56px; border-radius: 14px; border: 2px solid var(--ink); background: var(--ink); color: var(--bg);
-    font: 700 17px var(--sans); padding: 0 22px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; justify-content: center;
-  }
-  .btn:hover { opacity: 0.88; }
-  .btn .arrow { color: var(--signal); }
-  .offer { margin-top: 12px; font-size: 14px; color: var(--muted); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-  .tag { font-family: var(--mono); font-size: 11px; font-weight: 700; background: var(--signal); color: var(--ink); padding: 4px 7px; border-radius: 5px; letter-spacing: 0.04em; }
-  .form-msg { margin-top: 12px; font-size: 15px; font-weight: 600; min-height: 22px; }
-  .form-msg.ok { padding: 12px 14px; border-radius: 12px; background: var(--signal); border: 2px solid var(--ink); }
+  /* telefondaki Today ekranı: uygulamadaki ölçülerle */
+  .today { background: var(--ink); color: var(--on-dark); padding: 14px 18px 24px; }
+  .island { width: 104px; height: 30px; border-radius: 16px; background: #000; margin: 0 auto 20px; }
+  .today .small { font-size: 13px; line-height: 16px; color: var(--on-dark-muted); }
+  .today .small b { font-weight: 600; }
+  .t-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+  .t-head .wordmark { min-height: 0; font-size: 20px; }
+  .t-main { display: grid; grid-template-columns: minmax(0, 1fr) 84px; gap: 12px; }
+  .t-count { display: flex; flex-direction: column; justify-content: space-between; min-height: 238px; }
+  .big { font: 700 84px/0.95 var(--mono); letter-spacing: -0.06em; margin-top: 8px; white-space: nowrap; }
+  .big small { font-size: 18px; font-weight: 400; letter-spacing: 0; margin-left: 8px; }
+  .ruler { position: relative; height: 16px; }
+  .ruler i { position: absolute; left: 0; top: 7px; height: 2px; }
+  .ruler .track { right: 0; background: var(--dark-line); }
+  .ruler .fill { background: var(--on-dark); }
+  .ruler .marker { top: 1px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; border: 2px solid var(--on-dark); background: var(--ink); }
+  .ruler-labels { display: flex; justify-content: space-between; font: 400 13px/16px var(--mono); color: var(--on-dark-muted); margin-top: 6px; }
+  .status { font-size: 15px; line-height: 20px; }
+  .spine { display: flex; flex-direction: column; align-items: center; gap: 4.5px; padding-right: 22px; }
+  .spine i { display: block; flex: none; border: 2px solid var(--on-dark); background: var(--on-dark); height: 12px; border-radius: 4px; transition: transform 0.6s cubic-bezier(.2,.7,.2,1), background-color 0.4s; }
+  .spine .head { width: 27px; height: 27px; border-radius: 50%; background: transparent; margin-bottom: 4px; }
+  .t-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 24px 0 28px; }
+  .t-actions > * { min-height: 52px; border-radius: 16px; border: 2px solid var(--on-dark); background: transparent; color: var(--on-dark); font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+  .is-idle .t-stretch, .is-past .t-up { background: var(--signal); border-color: var(--signal); color: var(--ink); }
+  .t-list { display: flex; flex-direction: column; }
+  .t-row { display: grid; grid-template-columns: 78px 1fr auto; align-items: center; min-height: 48px; border-bottom: 1px solid var(--dark-line); font-size: 15px; }
+  .t-row .when { font: 700 14px/20px var(--mono); }
+  .t-row .now { justify-self: start; background: var(--signal); color: var(--ink); border-radius: 8px; padding: 2px 8px; font: 700 14px/20px var(--sans); }
+  .is-idle .now, .is-past .if { display: none; }
 
-  /* live spine demo */
-  .demo { border: 1px solid var(--line); border-radius: 28px; padding: 24px; display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 16px; min-height: 440px; position: relative; }
-  .demo-left { display: flex; flex-direction: column; justify-content: space-between; }
-  .big { font-family: var(--mono); font-weight: 700; font-size: clamp(80px, 11vw, 120px); letter-spacing: -0.06em; line-height: 0.9; }
-  .big small { font-size: 18px; letter-spacing: 0; font-weight: 500; margin-left: 6px; }
-  .ruler { position: relative; height: 22px; margin-top: 18px; }
-  .ruler .track { position: absolute; left: 0; right: 0; top: 10px; height: 2px; background: var(--line); }
-  .ruler .fill { position: absolute; left: 0; top: 10px; height: 2px; background: var(--ink); width: 0; }
-  .ruler .marker { position: absolute; top: 4px; width: 14px; height: 14px; margin-left: -7px; border-radius: 7px; border: 2px solid var(--ink); background: var(--bg); left: 0; }
-  .ruler-labels { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 6px; }
-  .status { font-size: 17px; font-weight: 500; line-height: 1.3; margin: 12px 0 0; min-height: 44px; }
-  .demo-note { font-size: 13px; color: var(--muted); margin-top: 10px; }
-  .gotup { margin-top: 14px; min-height: 48px; border-radius: 12px; border: 2px solid var(--ink); background: transparent; font: 600 15px var(--sans); color: var(--ink); cursor: pointer; padding: 0 16px; align-self: flex-start; }
-  .gotup:hover { background: var(--ink); color: var(--bg); }
-  .spine { display: flex; flex-direction: column; align-items: center; gap: 5px; padding-top: 6px; }
-  .spine .head { width: 30px; height: 30px; border-radius: 15px; border: 2px solid var(--ink); margin-bottom: 4px; }
-  .spine .v { height: 13px; border-radius: 4px; border: 2px solid var(--ink); background: var(--ink); }
-  .spine .head, .spine .v { transition: transform 0.6s cubic-bezier(.2,.7,.2,1), background-color 0.4s; }
-  .toast {
-    position: absolute; left: 16px; right: 16px; bottom: 16px; background: var(--ink); color: var(--on-dark); border-radius: 18px; padding: 14px 16px;
-    display: flex; gap: 12px; align-items: center; transform: translateY(12px); opacity: 0; pointer-events: none; transition: all 0.35s;
-  }
-  .toast.show { transform: none; opacity: 1; pointer-events: auto; }
-  .toast .icon { width: 28px; height: 28px; border-radius: 8px; background: var(--signal); display: grid; place-items: center; flex: 0 0 auto; }
-  .toast .icon span { width: 3px; height: 14px; border-radius: 2px; background: var(--ink); }
-  .toast strong { display: block; font-size: 15px; }
-  .toast p { margin: 2px 0 0; font-size: 13px; color: var(--on-dark-muted); }
-  .toast-btn { flex: 0 0 auto; min-height: 44px; border: 0; border-radius: 12px; background: var(--signal); color: var(--ink); font: 700 14px var(--sans); padding: 0 14px; cursor: pointer; }
+  .note { background: #FFF; color: var(--ink); border-radius: 24px; padding: 16px; display: flex; gap: 12px; align-items: flex-start; text-align: left; }
+  .note svg { flex: none; border-radius: 10px; }
+  .note strong { display: flex; justify-content: space-between; gap: 8px; line-height: 1.3; }
+  .note strong span { font-size: 14px; font-weight: 400; color: var(--muted); }
+  .note p { font-size: 15px; line-height: 1.4; margin-top: 4px; }
+  .phone .note { position: absolute; left: 16px; right: 16px; top: 64px; z-index: 1; font-size: 15px; box-shadow: 0 12px 32px rgb(0 0 0 / .45); transform: translateY(-200px); visibility: hidden; transition: transform .45s cubic-bezier(.2,.8,.2,1), visibility 0s .45s; }
+  .phone .note.show { transform: none; visibility: visible; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+  .phone .note p { font-size: 14px; }
 
-  /* sections */
-  section { padding: 72px 0; border-top: 1px solid var(--line); }
-  h2 { font-size: clamp(34px, 5vw, 56px); line-height: 1; letter-spacing: -0.035em; margin: 12px 0 0; max-width: 760px; }
-  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 40px; border-top: 1px solid var(--ink); }
-  .step { padding: 22px 22px 8px 0; }
-  .step + .step { border-left: 1px solid var(--line); padding-left: 22px; }
-  .step .n { font-family: var(--mono); font-weight: 700; font-size: 15px; }
-  .step h3 { font-size: 22px; letter-spacing: -0.02em; margin: 14px 0 8px; }
-  .step p { margin: 0; color: var(--soft); line-height: 1.5; }
+  section { padding: 96px 0; }
+  .lime { background: var(--signal); }
+  .dark { background: var(--ink); color: var(--on-dark); }
+  .lime .lede, .lime li p { color: var(--ink); }
+  .dark .lede { color: var(--on-dark-muted); }
+  .split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+  .rows { margin-top: 36px; border-top: 1px solid; border-color: var(--line); }
+  .rows li { padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .lime .rows, .lime .rows li { border-color: var(--ink); }
+  .rows h3 { font-size: 19px; line-height: 1.35; letter-spacing: -0.015em; }
+  .rows p { margin-top: 4px; color: var(--soft); max-width: 520px; }
 
-  .dark { background: var(--ink); color: var(--on-dark); border-top: 0; }
-  .dark .label { color: var(--on-dark-muted); }
-  .stretch-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 36px; }
-  .stretch { border: 1px solid var(--dark-line); border-radius: 18px; padding: 18px; min-height: 150px; display: flex; flex-direction: column; justify-content: space-between; }
-  .stretch .meta { font-family: var(--mono); font-size: 11px; color: var(--on-dark-muted); letter-spacing: 0.08em; }
-  .stretch h3 { margin: 0; font-size: 19px; letter-spacing: -0.01em; }
-  .lede.on-dark { color: var(--on-dark-muted); max-width: 640px; margin-top: 28px; font-size: 17px; }
-  .stretch .sec { font-family: var(--mono); font-size: 34px; font-weight: 700; color: var(--signal); letter-spacing: -0.04em; }
+  .alerts { display: grid; gap: 12px; max-width: 420px; width: 100%; justify-self: end; }
+  .alert-actions { background: #FFF; border-radius: 24px; overflow: hidden; font-weight: 600; }
+  .alert-actions li { padding: 14px 20px; }
+  .alert-actions li + li { border-top: 1px solid var(--line); }
+  .shot { max-width: 340px; width: 100%; justify-self: center; }
+  .shot img { width: 100%; height: auto; border-radius: 46px; }
 
-  table.compare { width: 100%; border-collapse: collapse; margin-top: 36px; font-size: 15px; }
-  .compare th, .compare td { text-align: left; padding: 14px 10px 14px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-  .compare thead th { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; color: var(--muted); font-weight: 500; border-bottom: 1px solid var(--ink); }
+  /* esnemeler */
+  .stretch-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 16px; margin-top: 56px; }
+  .stretch svg { width: 100%; max-width: 200px; margin-bottom: 16px; }
+  .stretch h3 { font-size: 19px; line-height: 1.3; letter-spacing: -0.015em; }
+  .stretch p { color: var(--on-dark-muted); font-size: 15px; margin-top: 4px; }
+  .programs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 32px 64px; margin-top: 80px; padding-top: 48px; border-top: 1px solid var(--dark-line); }
+  .programs h3 { font-size: 34px; line-height: 1.15; letter-spacing: -0.035em; }
+  .programs > div p { color: var(--on-dark-muted); margin-top: 12px; }
+  .programs ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+  .programs li { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--dark-line); font-weight: 600; }
+  .programs li span { color: var(--on-dark-muted); font-weight: 400; font-size: 15px; white-space: nowrap; }
+
+  .compare { width: 100%; border-collapse: collapse; margin-top: 48px; }
+  .compare th, .compare td { text-align: left; padding: 18px 16px 18px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .compare thead th { font-size: 15px; color: var(--muted); font-weight: 600; padding-bottom: 12px; }
   .compare tbody th { font-weight: 600; }
   .compare td { color: var(--soft); }
-  .compare .us th, .compare .us td { color: var(--ink); font-weight: 700; }
-  .compare .us th { position: relative; }
-  .compare .us td:first-of-type, .compare .us th { background: transparent; }
-  .table-box { overflow-x: auto; }
+  .compare .us > * { background: var(--signal); color: var(--ink); font-weight: 700; border-bottom: 0; }
+  .compare .us > :first-child { border-radius: 16px 0 0 16px; padding-left: 16px; }
+  .compare .us > :last-child { border-radius: 0 16px 16px 0; }
 
-  .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 36px; }
-  .plan { border: 2px solid var(--line); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 8px; }
-  .plan.hl { border-color: var(--ink); background: var(--signal); }
-  .plan .price { font-family: var(--mono); font-size: 34px; font-weight: 700; letter-spacing: -0.04em; }
-  .plan .price small { font-size: 14px; font-weight: 500; letter-spacing: 0; }
-  .plan ul { margin: 6px 0 0; padding-left: 18px; color: var(--soft); line-height: 1.6; }
-  .plan.hl ul { color: var(--ink); }
-  .fine { font-size: 13px; color: var(--muted); margin-top: 14px; }
+  .plans { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 16px; margin-top: 48px; }
+  .plan { border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
+  .plan h3 { font-size: 22px; letter-spacing: -0.02em; }
+  .plan .price { font: 700 44px/1.1 var(--mono); letter-spacing: -0.05em; margin-top: 16px; }
+  .plan .price small { font: 400 17px var(--sans); letter-spacing: 0; margin-left: 6px; }
+  .plan .also { margin-top: 8px; }
+  .plan ul { margin-top: 24px; }
+  .plan li { padding: 12px 0; border-top: 1px solid var(--line); }
+  .plan.premium { background: var(--ink); border-color: var(--ink); color: var(--on-dark); }
+  .plan.premium .price { color: var(--signal); }
+  .plan.premium .price small, .plan.premium .also { color: var(--on-dark-muted); }
+  .plan.premium li { border-color: var(--dark-line); }
+  .fine { font-size: 15px; color: var(--muted); margin-top: 16px; }
 
-  .faq { margin-top: 28px; border-top: 1px solid var(--ink); }
+  .faq { margin-top: 40px; border-top: 1px solid var(--line); }
   .faq details { border-bottom: 1px solid var(--line); }
-  .faq summary { cursor: pointer; list-style: none; padding: 18px 0; font-weight: 600; font-size: 18px; display: flex; justify-content: space-between; gap: 16px; min-height: 44px; }
+  .faq summary { cursor: pointer; list-style: none; padding: 20px 0; font-weight: 600; font-size: 19px; line-height: 1.35; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
   .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: "+"; font-family: var(--mono); font-weight: 700; }
-  .faq details[open] summary::after { content: "–"; }
-  .faq p { margin: 0 0 18px; color: var(--soft); line-height: 1.55; max-width: 720px; }
+  .faq summary::after { content: ""; flex: none; width: 10px; height: 10px; margin-right: 4px; border: solid; border-width: 0 2px 2px 0; transform: translateY(-3px) rotate(45deg); }
+  .faq details[open] summary::after { transform: translateY(3px) rotate(225deg); }
+  .faq p { padding-bottom: 24px; color: var(--soft); max-width: 720px; }
+  #faq-section { padding-top: 0; }
 
-  .final { text-align: left; }
-  .contact { margin: 28px 0 0; font-size: 16px; color: var(--soft); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
-  .contact a { color: var(--ink); font-weight: 600; }
-  .copy { font: inherit; font-size: 13px; font-family: var(--mono); min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer; }
-  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
-  footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
-  footer a { color: var(--muted); min-height: 44px; display: inline-flex; align-items: center; }
+  .contact { margin-top: 32px; color: var(--on-dark-muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .contact a { color: var(--on-dark); font-weight: 600; }
+  .copy { font-size: 15px; font-weight: 600; min-height: 44px; padding: 0 16px; border: 1px solid var(--on-dark-muted); border-radius: 16px; background: transparent; color: var(--on-dark); }
+  .final .split { grid-template-columns: minmax(0, 1fr) 160px; }
+  .final .spine { padding: 0; justify-self: center; }
+  footer { background: var(--ink); color: var(--on-dark-muted); font-size: 15px; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 8px 24px; flex-wrap: wrap; padding-top: 20px; padding-bottom: 32px; }
+  footer .wrap::before { content: ""; flex: 0 0 100%; border-top: 1px solid var(--dark-line); margin-bottom: 12px; }
+  footer nav { display: flex; gap: 0 24px; flex-wrap: wrap; }
+  footer a { min-height: 44px; display: inline-flex; align-items: center; }
 
   @media (max-width: 900px) {
-    .hero { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-top: 20px; }
+    section { padding: 72px 0; }
+    .hero { grid-template-columns: minmax(0, 1fr); padding-top: 16px; padding-bottom: 72px; }
+    .split { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+    .alerts { justify-self: center; }
     .stretch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .programs { grid-template-columns: minmax(0, 1fr); margin-top: 64px; }
     .plans { grid-template-columns: minmax(0, 1fr); }
+    .final .spine { display: none; }
+    .final .split { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 640px) {
-    .steps { grid-template-columns: minmax(0, 1fr); }
-    .step + .step { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
-    .demo { grid-template-columns: minmax(0, 1fr) 96px; padding: 18px; min-height: 400px; }
-    section { padding: 56px 0; }
+    .nav nav a:not(.nav-cta) { display: none; }
     .btn { width: 100%; }
+    .programs ul { grid-template-columns: minmax(0, 1fr); }
+    .plan { padding: 24px 20px; }
+    .plan .price small { display: block; margin: 8px 0 0; line-height: 1.4; }
+    .compare, .compare tbody, .compare tr, .compare th, .compare td { display: block; }
+    .compare thead { display: none; }
+    .compare tr { padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .compare tbody th, .compare td { padding: 0; border: 0; }
+    .compare tbody th { margin-bottom: 6px; }
+    .compare td { display: grid; grid-template-columns: 148px 1fr; gap: 8px; font-size: 15px; line-height: 1.6; }
+    .compare td::before { content: attr(data-label); font-weight: 400; }
+    .compare .us { background: var(--signal); border-radius: 16px; padding: 16px; border: 0; }
+    .compare .us > *, .compare .us > :first-child { background: none; padding: 0; border-radius: 0; }
   }
+  @media (max-width: 350px) { .big { font-size: 68px; } }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .spine .head, .spine .v, .toast { transition: none; }
+    .spine i, .phone .note, .phone .note.show { transition: none; }
   }
 </style>
 </head>
@@ -186,153 +230,183 @@
 
 <div class="wrap">
   <header class="nav">
-    <a class="wordmark" href="#" aria-label="Unhunch home">unhunch</a>
-    <a class="nav-cta" href="https://apps.apple.com/app/id6837185633">Get the app</a>
+    <a class="wordmark" href="/" aria-label="Unhunch home">unhunch</a>
+    <nav aria-label="Main">
+      <a href="#stretches">Stretches</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">Questions</a>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6837185633">Get the app</a>
+    </nav>
   </header>
 </div>
 
 <main id="main">
-  <div class="wrap">
-    <div class="hero">
-      <div>
-        <span class="label">Now on iPhone · Android coming later</span>
-        <h1>Undo the<br>desk hunch.</h1>
-        <p class="lede">Unhunch nudges you to sit up straight, tells you when you’ve been still too long, and walks you through a one-minute stretch. Just your phone. No wearables, no AirPods.</p>
-        <div class="form" id="get">
-          <a class="btn" href="https://apps.apple.com/app/id6837185633">Download on the App Store <span class="arrow" aria-hidden="true">→</span></a>
-          <div class="offer">Free to download. Premium comes with a 7-day free trial.</div>
-        </div>
-      </div>
+  <div class="wrap hero">
+    <div>
+      <h1><span>Undo the</span> <span class="mark">desk hunch.</span></h1>
+      <p class="lede">Unhunch reminds you to sit up straight, tells you when you’ve been still too long, and walks you through a one-minute stretch. Just your phone. No wearables, no AirPods.</p>
+      <div class="get"><a class="btn" href="https://apps.apple.com/app/id6837185633">Download on the App Store <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg></a></div>
+      <p class="offer">Free on iPhone. The yearly plan starts with a 7-day free trial.</p>
+    </div>
 
-      <div class="demo" aria-label="Live demo: a spine that bends the longer you stay still">
-        <div class="demo-left">
-          <div>
-            <span class="label">You’ve been still for</span>
-            <div class="big"><span id="mins">0</span><small>min</small></div>
+    <div class="demo">
+      <div class="phone is-idle" id="phone" role="group" aria-label="Live demo of the Today screen: the spine bends the longer you stay still">
+        <div class="note" id="note" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" fill="#121412"/><circle cx="22" cy="10" r="4.5" fill="#C8F31D"/><g fill="#ECEDE7"><rect x="17" y="17" width="10" height="3" rx="1"/><rect x="16" y="22" width="12" height="3" rx="1"/><rect x="15" y="27" width="14" height="3" rx="1"/><rect x="14" y="32" width="16" height="3" rx="1"/></g></svg><div style="flex:1"><strong>You’ve been still for a while<span>now</span></strong><p>Get up and walk a bit. Even 2 minutes makes a difference.</p></div></div>
+        <div class="today">
+          <div class="island" aria-hidden="true"></div>
+          <div class="t-head"><span class="wordmark">unhunch</span><span class="small">Today</span></div>
+          <div class="t-main">
+            <div class="t-count">
+              <div><p class="small"><b>Still for</b></p><p class="big"><span id="mins">80</span><small>min</small></p></div>
+              <div aria-hidden="true"><div class="ruler"><i class="track"></i><i class="fill" id="fill"></i><i class="marker" id="marker"></i></div><div class="ruler-labels"><span>0</span><span>120 min</span></div></div>
+              <p class="status" id="status">Aligned. Nudge in 40 min.</p>
+            </div>
+            <div class="spine" id="spine" aria-hidden="true"></div>
           </div>
-          <div>
-            <div class="ruler" aria-hidden="true"><div class="track"></div><div class="fill" id="fill"></div><div class="marker" id="marker"></div></div>
-            <div class="ruler-labels" aria-hidden="true"><span>0</span><span>NUDGE AT 120</span></div>
-            <p class="status" id="status" aria-live="polite">Aligned. Next nudge in 120 min.</p>
-            <button class="gotup" type="button" id="gotup">I got up</button>
-            <p class="demo-note">Demo runs fast: 1 second here = 1 minute at your desk.</p>
+          <div class="t-actions">
+            <button class="t-up" type="button" id="gotup"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14V2M3 7l5-5 5 5"/></svg>I got up</button>
+            <a class="t-stretch" href="#stretches">Stretch</a>
           </div>
-        </div>
-        <div class="spine" id="spine" role="img" aria-label="Spine visual"></div>
-        <div class="toast" id="toast" role="alert" aria-hidden="true">
-          <div class="icon"><span></span></div>
-          <div style="flex: 1 1 auto;"><strong>You’ve been still for 2 hours</strong><p>Get up and walk a bit. Even 2 minutes helps.</p></div>
-          <button class="toast-btn" type="button" id="toast-gotup">I got up</button>
+          <p class="small"><b>Up next</b></p>
+          <div class="t-list"><div class="t-row" id="stand"><span class="now">Now</span><span class="when if" id="when">2:06 PM</span><span>Stand up &amp; walk</span><span class="small if">If still</span></div>
+          <div class="t-row"><span class="when">3:00 PM</span><span>Posture check</span><span class="small">Every 2 h</span></div></div>
         </div>
       </div>
+      <p class="demo-note">Sped-up demo. Tap “I got up” to reset the spine.</p>
+      <p class="sr" id="live" aria-live="polite"></p>
     </div>
   </div>
 
-  <section aria-labelledby="how">
-    <div class="wrap">
-      <span class="label">How it works</span>
-      <h2 id="how">A nudge at the right moment. A stretch that takes a minute.</h2>
-      <div class="steps">
-        <div class="step">
-          <span class="n">01</span>
-          <h3>Posture checks on your schedule</h3>
-          <p>Gentle reminders during your work hours only: shoulders back, chin in, screen at eye level. Never at night.</p>
-        </div>
-        <div class="step">
-          <span class="n">02</span>
-          <h3>Get-up alerts when you’re stuck</h3>
-          <p>Your phone’s motion sensor notices long stillness. Walk around and the timer resets on its own, so you’re not nagged for nothing.</p>
-        </div>
-        <div class="step">
-          <span class="n">03</span>
-          <h3>One-minute guided stretches</h3>
-          <p>Every nudge opens a short, step-by-step stretch for your neck, shoulders, back, hips, legs, wrists or eyes, or a breathing break. Timer and haptics included.</p>
-        </div>
+  <section class="lime" aria-labelledby="how">
+    <div class="wrap split">
+      <div>
+        <h2 id="how"><span>A nudge to move,</span> <span class="mark">only at work hours</span></h2>
+        <ul class="rows">
+          <li><h3>Posture checks on your schedule</h3><p>Shoulders back, chin in, screen at eye level. They only come during the hours you set.</p></li>
+          <li><h3>Get-up alerts when you’re stuck</h3><p>Your phone’s motion sensor notices when you’ve been still for a long time.</p></li>
+          <li><h3>Already walked? It holds off</h3><p>Walk around and the timer starts over on its own, so you’re not nagged for nothing.</p></li>
+        </ul>
+      </div>
+      <div class="alerts">
+        <div class="note"><svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" fill="#121412"/><circle cx="22" cy="10" r="4.5" fill="#C8F31D"/><g fill="#ECEDE7"><rect x="17" y="17" width="10" height="3" rx="1"/><rect x="16" y="22" width="12" height="3" rx="1"/><rect x="15" y="27" width="14" height="3" rx="1"/><rect x="14" y="32" width="16" height="3" rx="1"/></g></svg><div style="flex:1"><strong>Posture check<span>1:00 PM</span></strong><p>Back straight, screen at eye level, feet on the floor?</p></div></div>
+        <div class="note"><svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" fill="#121412"/><circle cx="22" cy="10" r="4.5" fill="#C8F31D"/><g fill="#ECEDE7"><rect x="17" y="17" width="10" height="3" rx="1"/><rect x="16" y="22" width="12" height="3" rx="1"/><rect x="15" y="27" width="14" height="3" rx="1"/><rect x="14" y="32" width="16" height="3" rx="1"/></g></svg><div style="flex:1"><strong>You’ve been still for a while<span>now</span></strong><p>Get up and walk a bit. Even 2 minutes makes a difference.</p></div></div>
+        <ul class="alert-actions" aria-label="Notification options"><li>Stretch 1 min</li><li>I got up</li><li>Remind me in 15 min</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="minute">
+    <div class="wrap split">
+      <div class="phone shot"><img src="screen-stretch.webp" width="724" height="1574" loading="lazy" alt="Chin Tucks in the app: an animated figure, step 3 of 6, a countdown and what comes next"></div>
+      <div>
+        <h2 id="minute"><span>Then a stretch that</span> <span class="mark">takes a minute</span></h2>
+        <p class="lede">Every nudge can open a short, guided stretch. An animated figure shows each move, a timer counts it down, and a tap you can feel tells you when to switch.</p>
+        <ul class="rows">
+          <li><h3>Do it at your desk</h3><p>Many moves are seated. No mat, no equipment, no changing clothes.</p></li>
+          <li><h3>Picked for where it hurts</h3><p>Tell Unhunch your focus areas and it builds your plan around them.</p></li>
+          <li><h3>See your week</h3><p>A streak, a weekly report and one quick evening question about how you felt.</p></li>
+        </ul>
       </div>
     </div>
   </section>
 
   <section class="dark" aria-labelledby="stretches">
     <div class="wrap">
-      <span class="label">The library · 40 stretches</span>
-      <h2 id="stretches">Small moves for the parts that sitting wrecks.</h2>
-      <div class="stretch-grid">
-        <div class="stretch"><span class="meta">NECK</span><div><h3>Chin tucks</h3><span class="sec">28s</span></div></div>
-        <div class="stretch"><span class="meta">BACK</span><div><h3>Shoulder blade squeeze</h3><span class="sec">31s</span></div></div>
-        <div class="stretch"><span class="meta">SHOULDERS</span><div><h3>Chest opener</h3><span class="sec">51s</span></div></div>
-        <div class="stretch"><span class="meta">MOVE</span><div><h3>Stand up &amp; walk</h3><span class="sec">88s</span></div></div>
-        <div class="stretch"><span class="meta">NECK</span><div><h3>Side neck stretch</h3><span class="sec">42s</span></div></div>
-        <div class="stretch"><span class="meta">EYES</span><div><h3>20-20-20 eye break</h3><span class="sec">27s</span></div></div>
-        <div class="stretch"><span class="meta">BACK</span><div><h3>Seated cat-cow</h3><span class="sec">38s</span></div></div>
-        <div class="stretch"><span class="meta">WRISTS</span><div><h3>Wrist stretch</h3><span class="sec">70s</span></div></div>
+      <h2 id="stretches"><span class="mark">40 stretches</span> <span>for what sitting tightens</span></h2>
+      <p class="lede">Neck, shoulders, back, hips, legs, wrists and eyes, plus breathing. 15 are free.</p>
+      <ul class="stretch-grid">
+        <!-- figures:start (marketing/site/figures.mjs üretir, elle değiştirme) -->
+        <li class="stretch"><svg viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,190 180,190" stroke="#3A3F39" stroke-width="2"/><polyline points="70,92 70,144 124,144" stroke="#3A3F39" stroke-width="4"/><polyline points="74,144 74,188" stroke="#3A3F39" stroke-width="4"/><polyline points="120,144 120,188" stroke="#3A3F39" stroke-width="4"/><path d="M92 8V186" stroke="#C8F31D" stroke-width="1.5" stroke-dasharray="4 6"/><polyline points="90,138 132,138 134,182" stroke="#ECEDE7" stroke-width="6"></polyline><path d="M90,138 Q90,108 92,78" stroke="#ECEDE7" stroke-width="6"><animate attributeName="d" dur="3200ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="M90,138 Q90,108 98,78;M90,138 Q90,108 92,78;M90,138 Q90,108 92,78;M90,138 Q90,108 98,78;M90,138 Q90,108 98,78"/></path><polyline points="92,78 94,84" stroke="#ECEDE7" stroke-width="6"><animate attributeName="points" dur="3200ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="98,78 94,84;92,78 94,84;92,78 94,84;98,78 94,84;98,78 94,84"/></polyline><polyline points="94,84 100,110 120,120" stroke="#ECEDE7" stroke-width="6"></polyline><polyline points="92,78 92,50" stroke="#ECEDE7" stroke-width="6"><animate attributeName="points" dur="3200ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="98,78 112,56;92,78 92,50;92,78 92,50;98,78 112,56;98,78 112,56"/></polyline><circle cx="92" cy="50" r="16" fill="#C8F31D" stroke="#ECEDE7" stroke-width="5"><animate attributeName="cx" dur="3200ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="112;92;92;112;112"/><animate attributeName="cy" dur="3200ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="56;50;50;56;56"/></circle></svg><h3>Chin Tucks</h3><p>Neck · 28 s</p></li>
+        <li class="stretch"><svg viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,190 180,190" stroke="#3A3F39" stroke-width="2"/><polyline points="74,146 126,146" stroke="#3A3F39" stroke-width="4"/><polyline points="90,138 100,136 110,138" stroke="#ECEDE7" stroke-width="6"></polyline><polyline points="90,138 86,152 84,186" stroke="#ECEDE7" stroke-width="6"></polyline><polyline points="110,138 114,152 116,186" stroke="#ECEDE7" stroke-width="6"></polyline><path d="M100,136 Q100,108 100,78" stroke="#ECEDE7" stroke-width="6"></path><polyline points="78,86 100,78 122,86" stroke="#ECEDE7" stroke-width="6"></polyline><polyline points="78,86 72,112 78,136" stroke="#ECEDE7" stroke-width="6"><animate attributeName="points" dur="4400ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="78,86 70,114 70,142;78,86 72,112 78,136;78,86 72,112 78,136;78,86 70,114 70,142;78,86 70,114 70,142"/></polyline><polyline points="122,86 130,114 130,142" stroke="#ECEDE7" stroke-width="6"><animate attributeName="points" dur="4400ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="122,86 128,112 122,136;122,86 130,114 130,142;122,86 130,114 130,142;122,86 128,112 122,136;122,86 128,112 122,136"/></polyline><polyline points="100,78 114,58" stroke="#ECEDE7" stroke-width="6"><animate attributeName="points" dur="4400ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="100,78 86,58;100,78 114,58;100,78 114,58;100,78 86,58;100,78 86,58"/></polyline><circle cx="114" cy="58" r="16" fill="#C8F31D" stroke="#ECEDE7" stroke-width="5"><animate attributeName="cx" dur="4400ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="86;114;114;86;86"/></circle></svg><h3>Side Neck Stretch</h3><p>Neck · 42 s</p></li>
+        <li class="stretch"><svg viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,190 180,190" stroke="#3A3F39" stroke-width="2"/><polyline points="70,92 70,144 124,144" stroke="#3A3F39" stroke-width="4"/><polyline points="74,144 74,188" stroke="#3A3F39" stroke-width="4"/><polyline points="120,144 120,188" stroke="#3A3F39" stroke-width="4"/><polyline points="90,138 132,138 134,182" stroke="#ECEDE7" stroke-width="6"></polyline><path d="M90,138 Q95,106 94,78" stroke="#ECEDE7" stroke-width="6"><animate attributeName="d" dur="3000ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="M90,138 Q90,108 94,78;M90,138 Q95,106 94,78;M90,138 Q95,106 94,78;M90,138 Q90,108 94,78;M90,138 Q90,108 94,78"/></path><polyline points="94,78 90,85" stroke="#ECEDE7" stroke-width="6"><animate attributeName="points" dur="3000ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="94,78 94,84;94,78 90,85;94,78 90,85;94,78 94,84;94,78 94,84"/></polyline><polyline points="90,85 78,108 100,98" stroke="#ECEDE7" stroke-width="10"><animate attributeName="points" dur="3000ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="94,84 104,110 126,100;90,85 78,108 100,98;90,85 78,108 100,98;94,84 104,110 126,100;94,84 104,110 126,100"/></polyline><polyline points="90,85 78,108 100,98" stroke="#C8F31D" stroke-width="6"><animate attributeName="points" dur="3000ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="94,84 104,110 126,100;90,85 78,108 100,98;90,85 78,108 100,98;94,84 104,110 126,100;94,84 104,110 126,100"/></polyline><polyline points="94,78 98,52" stroke="#ECEDE7" stroke-width="6"></polyline><circle cx="98" cy="52" r="16" fill="#121412" stroke="#ECEDE7" stroke-width="5"></circle></svg><h3>Shoulder Blade Squeeze</h3><p>Back · 31 s</p></li>
+        <li class="stretch"><svg viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,190 180,190" stroke="#3A3F39" stroke-width="2"/><polyline points="74,146 126,146" stroke="#3A3F39" stroke-width="4"/><polyline points="90,138 100,136 110,138" stroke="#ECEDE7" stroke-width="6"></polyline><polyline points="90,138 86,152 84,186" stroke="#ECEDE7" stroke-width="6"></polyline><polyline points="110,138 114,152 116,186" stroke="#ECEDE7" stroke-width="6"></polyline><path d="M100,136 Q100,108 100,78" stroke="#ECEDE7" stroke-width="6"></path><polyline points="76,90 100,78 124,90" stroke="#ECEDE7" stroke-width="6"><animate attributeName="points" dur="2400ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="78,76 100,78 122,76;76,90 100,78 124,90;76,90 100,78 124,90;78,76 100,78 122,76;78,76 100,78 122,76"/></polyline><polyline points="76,90 71,116 77,140" stroke="#ECEDE7" stroke-width="10"><animate attributeName="points" dur="2400ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="78,76 72,102 78,126;76,90 71,116 77,140;76,90 71,116 77,140;78,76 72,102 78,126;78,76 72,102 78,126"/></polyline><polyline points="76,90 71,116 77,140" stroke="#C8F31D" stroke-width="6"><animate attributeName="points" dur="2400ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="78,76 72,102 78,126;76,90 71,116 77,140;76,90 71,116 77,140;78,76 72,102 78,126;78,76 72,102 78,126"/></polyline><polyline points="124,90 129,116 123,140" stroke="#ECEDE7" stroke-width="10"><animate attributeName="points" dur="2400ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="122,76 128,102 122,126;124,90 129,116 123,140;124,90 129,116 123,140;122,76 128,102 122,126;122,76 128,102 122,126"/></polyline><polyline points="124,90 129,116 123,140" stroke="#C8F31D" stroke-width="6"><animate attributeName="points" dur="2400ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="122,76 128,102 122,126;124,90 129,116 123,140;124,90 129,116 123,140;122,76 128,102 122,126;122,76 128,102 122,126"/></polyline><polyline points="100,78 100,52" stroke="#ECEDE7" stroke-width="6"></polyline><circle cx="100" cy="52" r="16" fill="#121412" stroke="#ECEDE7" stroke-width="5"></circle></svg><h3>Shoulder Rolls</h3><p>Shoulders · 37 s</p></li>
+        <li class="stretch"><svg viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,190 180,190" stroke="#3A3F39" stroke-width="2"/><polyline points="94,108 96,148 96,186" stroke="#ECEDE7" stroke-width="6"></polyline><path d="M94,108 Q98,80 94,56" stroke="#ECEDE7" stroke-width="6"><animate attributeName="d" dur="3800ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="M94,108 Q93,82 94,56;M94,108 Q98,80 94,56;M94,108 Q98,80 94,56;M94,108 Q93,82 94,56;M94,108 Q93,82 94,56"/></path><polyline points="94,56 94,62" stroke="#ECEDE7" stroke-width="6"></polyline><polyline points="94,62 74,82 62,100" stroke="#ECEDE7" stroke-width="10"><animate attributeName="points" dur="3800ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="94,62 84,86 82,110;94,62 74,82 62,100;94,62 74,82 62,100;94,62 84,86 82,110;94,62 84,86 82,110"/></polyline><polyline points="94,62 74,82 62,100" stroke="#C8F31D" stroke-width="6"><animate attributeName="points" dur="3800ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="94,62 84,86 82,110;94,62 74,82 62,100;94,62 74,82 62,100;94,62 84,86 82,110;94,62 84,86 82,110"/></polyline><polyline points="94,56 98,28" stroke="#ECEDE7" stroke-width="6"><animate attributeName="points" dur="3800ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="94,56 96,30;94,56 98,28;94,56 98,28;94,56 96,30;94,56 96,30"/></polyline><circle cx="98" cy="28" r="16" fill="#121412" stroke="#ECEDE7" stroke-width="5"><animate attributeName="cx" dur="3800ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="96;98;98;96;96"/><animate attributeName="cy" dur="3800ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="30;28;28;30;30"/></circle></svg><h3>Chest Opener</h3><p>Shoulders · 51 s</p></li>
+        <li class="stretch"><svg viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,190 180,190" stroke="#3A3F39" stroke-width="2"/><polyline points="70,92 70,144 124,144" stroke="#3A3F39" stroke-width="4"/><polyline points="74,144 74,188" stroke="#3A3F39" stroke-width="4"/><polyline points="120,144 120,188" stroke="#3A3F39" stroke-width="4"/><polyline points="90,138 132,138 134,182" stroke="#ECEDE7" stroke-width="6"></polyline><path d="M90,138 Q70,104 100,82" stroke="#ECEDE7" stroke-width="10"><animate attributeName="d" dur="4200ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="M90,138 Q102,106 96,76;M90,138 Q70,104 100,82;M90,138 Q70,104 100,82;M90,138 Q102,106 96,76;M90,138 Q102,106 96,76"/></path><path d="M90,138 Q70,104 100,82" stroke="#C8F31D" stroke-width="6"><animate attributeName="d" dur="4200ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="M90,138 Q102,106 96,76;M90,138 Q70,104 100,82;M90,138 Q70,104 100,82;M90,138 Q102,106 96,76;M90,138 Q102,106 96,76"/></path><polyline points="100,82 100,88" stroke="#ECEDE7" stroke-width="6"><animate attributeName="points" dur="4200ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="96,76 97,82;100,82 100,88;100,82 100,88;96,76 97,82;96,76 97,82"/></polyline><polyline points="100,88 116,110 130,134" stroke="#ECEDE7" stroke-width="6"><animate attributeName="points" dur="4200ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="97,82 114,106 130,134;100,88 116,110 130,134;100,88 116,110 130,134;97,82 114,106 130,134;97,82 114,106 130,134"/></polyline><polyline points="100,82 116,74" stroke="#ECEDE7" stroke-width="6"><animate attributeName="points" dur="4200ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="96,76 104,50;100,82 116,74;100,82 116,74;96,76 104,50;96,76 104,50"/></polyline><circle cx="116" cy="74" r="16" fill="#121412" stroke="#ECEDE7" stroke-width="5"><animate attributeName="cx" dur="4200ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="104;116;116;104;104"/><animate attributeName="cy" dur="4200ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="50;74;74;50;50"/></circle></svg><h3>Seated Cat-Cow</h3><p>Back · 38 s</p></li>
+        <li class="stretch"><svg viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,190 180,190" stroke="#3A3F39" stroke-width="2"/><polyline points="98,124 132,146 132,186" stroke="#ECEDE7" stroke-width="10"><animate attributeName="points" dur="4000ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="94,112 124,146 126,186;98,124 132,146 132,186;98,124 132,146 132,186;94,112 124,146 126,186;94,112 124,146 126,186"/></polyline><polyline points="98,124 132,146 132,186" stroke="#C8F31D" stroke-width="6"><animate attributeName="points" dur="4000ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="94,112 124,146 126,186;98,124 132,146 132,186;98,124 132,146 132,186;94,112 124,146 126,186;94,112 124,146 126,186"/></polyline><polyline points="98,124 76,170 52,186" stroke="#ECEDE7" stroke-width="10"><animate attributeName="points" dur="4000ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="94,112 72,152 54,186;98,124 76,170 52,186;98,124 76,170 52,186;94,112 72,152 54,186;94,112 72,152 54,186"/></polyline><polyline points="98,124 76,170 52,186" stroke="#C8F31D" stroke-width="6"><animate attributeName="points" dur="4000ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="94,112 72,152 54,186;98,124 76,170 52,186;98,124 76,170 52,186;94,112 72,152 54,186;94,112 72,152 54,186"/></polyline><path d="M98,124 Q95,94 96,68" stroke="#ECEDE7" stroke-width="6"><animate attributeName="d" dur="4000ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="M94,112 Q93,82 94,56;M98,124 Q95,94 96,68;M98,124 Q95,94 96,68;M94,112 Q93,82 94,56;M94,112 Q93,82 94,56"/></path><polyline points="96,68 96,74" stroke="#ECEDE7" stroke-width="6"><animate attributeName="points" dur="4000ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="94,56 94,62;96,68 96,74;96,68 96,74;94,56 94,62;94,56 94,62"/></polyline><polyline points="96,74 100,98 106,122" stroke="#ECEDE7" stroke-width="6"><animate attributeName="points" dur="4000ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="94,62 96,88 102,112;96,74 100,98 106,122;96,74 100,98 106,122;94,62 96,88 102,112;94,62 96,88 102,112"/></polyline><polyline points="96,68 98,42" stroke="#ECEDE7" stroke-width="6"><animate attributeName="points" dur="4000ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="94,56 96,30;96,68 98,42;96,68 98,42;94,56 96,30;94,56 96,30"/></polyline><circle cx="98" cy="42" r="16" fill="#121412" stroke="#ECEDE7" stroke-width="5"><animate attributeName="cx" dur="4000ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="96;98;98;96;96"/><animate attributeName="cy" dur="4000ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="30;42;42;30;30"/></circle></svg><h3>Hip Flexor Stretch</h3><p>Hips · 52 s</p></li>
+        <li class="stretch"><svg viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,190 180,190" stroke="#3A3F39" stroke-width="2"/><polyline points="70,92 70,144 124,144" stroke="#3A3F39" stroke-width="4"/><polyline points="74,144 74,188" stroke="#3A3F39" stroke-width="4"/><polyline points="120,144 120,188" stroke="#3A3F39" stroke-width="4"/><polyline points="90,138 132,138 134,182" stroke="#ECEDE7" stroke-width="6"></polyline><path d="M90,138 Q90,108 94,78" stroke="#ECEDE7" stroke-width="6"></path><polyline points="94,78 94,84" stroke="#ECEDE7" stroke-width="6"></polyline><polyline points="94,84 118,88 144,90" stroke="#ECEDE7" stroke-width="10"></polyline><polyline points="94,84 118,88 144,90" stroke="#C8F31D" stroke-width="6"></polyline><polyline points="144,90 152,104" stroke="#ECEDE7" stroke-width="10"><animate attributeName="points" dur="3000ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="144,90 154,78;144,90 152,104;144,90 152,104;144,90 154,78;144,90 154,78"/></polyline><polyline points="144,90 152,104" stroke="#C8F31D" stroke-width="6"><animate attributeName="points" dur="3000ms" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.4;0.5;0.9;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" values="144,90 154,78;144,90 152,104;144,90 152,104;144,90 154,78;144,90 154,78"/></polyline><polyline points="94,78 98,52" stroke="#ECEDE7" stroke-width="6"></polyline><circle cx="98" cy="52" r="16" fill="#121412" stroke="#ECEDE7" stroke-width="5"></circle></svg><h3>Wrist Stretch</h3><p>Wrists · 70 s</p></li>        <!-- figures:end -->
+      </ul>
+      <div class="programs">
+        <div><h3>10 short programs</h3><p>A few minutes a day for five or seven days. The first 2 days of each are free.</p></div>
+        <ul>
+          <li>Tech Neck Reset<span>7 days</span></li>
+          <li>Lower Back &amp; Hips<span>5 days</span></li>
+          <li>Meeting-Safe Stretches<span>5 days</span></li>
+          <li>Screen Day Relief<span>5 days</span></li>
+          <li>Keyboard Hands<span>5 days</span></li>
+          <li>Desk Legs<span>5 days</span></li>
+          <li>Tight Shoulders, Calm Breath<span>5 days</span></li>
+          <li>Standing Desk<span>5 days</span></li>
+          <li>Long Trip<span>5 days</span></li>
+          <li>Afternoon Energy<span>5 days</span></li>
+        </ul>
       </div>
-      <p class="lede on-dark">15 are free. There are also 10 short programs for tech neck, lower back, keyboard hands, standing desks, long trips and more. The first 2 days of each are free.</p>
     </div>
   </section>
 
   <section aria-labelledby="why">
     <div class="wrap">
-      <span class="label">Why Unhunch</span>
-      <h2 id="why">Works with the phone already on your desk.</h2>
-      <div class="table-box">
-        <table class="compare">
-          <thead>
-            <tr><th scope="col">Option</th><th scope="col">Needs</th><th scope="col">Knows if you moved</th><th scope="col">Tells you what to do</th></tr>
-          </thead>
-          <tbody>
-            <tr class="us"><th scope="row">Unhunch</th><td>Your phone</td><td>Yes</td><td>1-minute guided stretch</td></tr>
-            <tr><th scope="row">Wearable posture trainers</th><td>A device on your back</td><td>Posture only</td><td>Vibrates</td></tr>
-            <tr><th scope="row">AirPods posture apps</th><td>Compatible headphones, worn</td><td>Head tilt only</td><td>An alert</td></tr>
-            <tr><th scope="row">Timer reminder apps</th><td>Your phone</td><td>No, fixed clock</td><td>Usually nothing</td></tr>
-            <tr><th scope="row">Smartwatch stand reminders</th><td>A watch</td><td>Yes</td><td>“Stand up”</td></tr>
-          </tbody>
-        </table>
+      <h2 id="why"><span>Works with the phone</span> <span class="mark">already on your desk</span></h2>
+      <table class="compare">
+        <thead><tr><th scope="col">Option</th><th scope="col">Needs</th><th scope="col">Knows if you moved</th><th scope="col">Tells you what to do</th></tr></thead>
+        <tbody>
+          <tr class="us"><th scope="row">Unhunch</th><td data-label="Needs">Your phone</td><td data-label="Knows if you moved">Yes</td><td data-label="Tells you what to do">1-minute guided stretch</td></tr>
+          <tr><th scope="row">Wearable posture trainers</th><td data-label="Needs">A device on your back</td><td data-label="Knows if you moved">Posture only</td><td data-label="Tells you what to do">Vibrates</td></tr>
+          <tr><th scope="row">AirPods posture apps</th><td data-label="Needs">Compatible headphones, worn</td><td data-label="Knows if you moved">Head tilt only</td><td data-label="Tells you what to do">An alert</td></tr>
+          <tr><th scope="row">Timer reminder apps</th><td data-label="Needs">Your phone</td><td data-label="Knows if you moved">No, fixed clock</td><td data-label="Tells you what to do">Usually nothing</td></tr>
+          <tr><th scope="row">Smartwatch stand reminders</th><td data-label="Needs">A watch</td><td data-label="Knows if you moved">Yes</td><td data-label="Tells you what to do">“Stand up”</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="lime" aria-labelledby="private">
+    <div class="wrap split">
+      <div>
+        <h2 id="private"><span>No account.</span> <span class="mark">Step counts stay</span> <span class="mark" style="margin-top:4px">on your phone.</span></h2>
       </div>
+      <ul class="rows" style="margin-top:0">
+        <li><h3>No sign-up, no login</h3></li>
+        <li><h3>Motion is read on your device</h3></li>
+        <li><h3>No ads, no data selling</h3></li>
+        <li><p>What we do receive, and how to turn usage stats off, is in the <a href="/privacy">Privacy Policy</a>.</p></li>
+      </ul>
     </div>
   </section>
 
   <section aria-labelledby="pricing">
     <div class="wrap">
-      <span class="label">Pricing</span>
-      <h2 id="pricing">Free to start. Premium when you want more.</h2>
+      <h2 id="pricing"><span>Free to start.</span> <span>Premium when you want more.</span></h2>
       <div class="plans">
         <div class="plan">
-          <span class="label">Free</span>
-          <span class="price">$0</span>
+          <h3>Free</h3>
+          <p class="price">$0</p>
           <ul>
             <li>15 guided stretches</li>
             <li>First 2 days of every program</li>
             <li>Posture check every 2 hours</li>
             <li>Get-up alert after 2 hours still</li>
+            <li>4 themes and a readable text option</li>
           </ul>
         </div>
-        <div class="plan hl">
-          <span class="label" style="color: var(--ink)">Premium · Yearly</span>
-          <span class="price">$24.99<small> /year</small></span>
+        <div class="plan premium">
+          <h3>Premium</h3>
+          <p class="price">$24.99<small>a year, after a 7-day free trial</small></p>
+          <p class="also">Or $4.99 a month, or $39.99 once for lifetime.</p>
           <ul>
-            <li>All 40 stretches, plus new ones</li>
-            <li>Reminders from every 30 min</li>
+            <li>All 40 stretches</li>
+            <li>Every day of all 10 programs</li>
+            <li>Reminders from every 30 minutes</li>
             <li>Your own get-up threshold</li>
-            <li>All 10 programs, every day</li>
-            <li>7-day free trial</li>
-          </ul>
-        </div>
-        <div class="plan">
-          <span class="label">Monthly or lifetime</span>
-          <span class="price">$4.99<small> /month</small></span>
-          <ul>
-            <li>Same Premium features</li>
-            <li>Or pay once: $39.99 lifetime</li>
+            <li>All 11 themes</li>
           </ul>
         </div>
       </div>
-      <p class="fine">Prices in USD; the App Store shows the price in your currency.</p>
+      <p class="fine">Prices in USD. The App Store shows the price in your currency.</p>
     </div>
   </section>
 
-  <section aria-labelledby="faq">
+  <section id="faq-section" aria-labelledby="faq">
     <div class="wrap">
-      <span class="label">FAQ</span>
       <h2 id="faq">Questions</h2>
       <div class="faq">
         <details>
@@ -345,11 +419,15 @@
         </details>
         <details>
           <summary>Will it spam me with notifications?</summary>
-          <p>Reminders only come during the work hours you set, at the interval you choose. Weekends are off by default.</p>
+          <p>Reminders only come during the work hours you set, every 2 hours to start with. Premium lets you change how often. Weekends are off by default.</p>
         </details>
         <details>
           <summary>What happens to my data?</summary>
           <p>Your activity and stats stay on your phone, and no account is needed. Unless you turn it off in Settings, the app sends anonymous usage stats and crash reports (stored in the EU) so we can make it better. On iPhone, if get-up alerts are on, our server also keeps a push token and your work hours so your phone can check for walks in the background. See the <a href="/privacy">Privacy Policy</a>.</p>
+        </details>
+        <details>
+          <summary>Which languages does the app speak?</summary>
+          <p>English and Turkish. Spanish, Brazilian Portuguese, German, French and Italian come with version 1.0.2. The app follows your iPhone’s language.</p>
         </details>
         <details>
           <summary>Is this medical advice?</summary>
@@ -367,29 +445,28 @@
     </div>
   </section>
 
-  <section class="final" aria-labelledby="final">
-    <div class="wrap">
-      <span class="label">Get the app</span>
-      <h2 id="final">Your neck will thank you by Friday.</h2>
-      <div class="form">
-        <a class="btn" href="https://apps.apple.com/app/id6837185633">Download on the App Store <span class="arrow" aria-hidden="true">→</span></a>
+  <section class="dark final" aria-labelledby="final">
+    <div class="wrap split">
+      <div>
+        <h2 id="final"><span>Small moves,</span> <span class="mark">every workday</span></h2>
+        <div class="get"><a class="btn signal" href="https://apps.apple.com/app/id6837185633">Download on the App Store <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg></a></div>
+        <p class="contact" id="contact">Questions, bugs or ideas? Write to <a href="mailto:hello@getunhunch.com">hello@getunhunch.com</a> <button type="button" class="copy" data-copy="hello@getunhunch.com">Copy</button></p>
       </div>
-      <p class="contact" id="contact">Questions, bugs or ideas? Write to <a href="mailto:hello@getunhunch.com">hello@getunhunch.com</a> <button type="button" class="copy" data-copy="hello@getunhunch.com">Copy</button></p>
+      <div class="spine" id="spine-straight" aria-hidden="true"></div>
     </div>
   </section>
 </main>
 
-<div class="wrap">
-  <footer>
+<footer>
+  <div class="wrap">
     <span>© 2026 Unhunch</span>
     <nav aria-label="Legal">
       <a href="/privacy">Privacy</a>
       <a href="/terms">Terms</a>
       <a href="/support">Support</a>
-      <a href="mailto:hello@getunhunch.com">hello@getunhunch.com</a>
     </nav>
-  </footer>
-</div>
+  </div>
+</footer>
 
 <script>
 document.querySelectorAll('.copy').forEach(function (b) {
@@ -405,71 +482,60 @@ document.querySelectorAll('.copy').forEach(function (b) {
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(v).then(done, fallback); else fallback();
   });
 });
-(function spineDemo() {
-  const spine = document.getElementById('spine');
-  const minsEl = document.getElementById('mins');
-  const fill = document.getElementById('fill');
-  const marker = document.getElementById('marker');
-  const status = document.getElementById('status');
-  const toast = document.getElementById('toast');
-  const LIMIT = 120;
-  const N = 13;
-  const signal = getComputedStyle(document.documentElement).getPropertyValue('--signal').trim();
-  const ink = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim();
-
-  const head = document.createElement('div');
-  head.className = 'head';
-  spine.appendChild(head);
-  const verts = [];
-  for (let i = 0; i < N; i++) {
-    const v = document.createElement('div');
-    v.className = 'v';
-    v.style.width = (28 + i * 1.6) + 'px';
-    spine.appendChild(v);
-    verts.push(v);
-  }
-
-  let start = Date.now();
-  let toastShown = false;
-
-  function render() {
-    const mins = Math.min(150, Math.floor((Date.now() - start) / 1000));
-    const bend = Math.min(mins / LIMIT, 1.25);
-    const pct = Math.min(bend, 1) * 100;
-    minsEl.textContent = mins;
-    fill.style.width = pct + '%';
-    marker.style.left = pct + '%';
-    marker.style.background = bend >= 0.75 ? signal : '';
-    head.style.transform = 'translateX(' + Math.round(bend * 40) + 'px)';
-    verts.forEach((v, i) => {
-      const s = Math.sin(Math.PI * (i / (N - 1)) * 0.85 + 0.25);
-      v.style.transform = 'translateX(' + Math.round(bend * 30 * s) + 'px)';
-      v.style.background = bend >= 0.75 && s > 0.75 ? signal : ink;
-    });
-    const left = Math.max(0, LIMIT - mins);
-    status.textContent = mins >= LIMIT
-      ? 'Past your limit. Stand up now.'
-      : bend >= 0.75 ? 'Drifting forward. Stand up in ' + left + ' min.'
-      : 'Aligned. Next nudge in ' + left + ' min.';
-    if (mins >= LIMIT && !toastShown) {
-      toastShown = true;
-      toast.classList.add('show');
-      toast.setAttribute('aria-hidden', 'false');
+// Hareketi azalt açıksa figürler dursun
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.stretch animate').forEach(function (a) { a.remove(); });
+}
+// Uygulamadaki omurga (src/components/Spine.tsx, scale 0.9)
+function drawSpine(el, bend) {
+  if (!el.children.length) {
+    for (let i = -1; i < 13; i++) {
+      const v = document.createElement('i');
+      if (i < 0) v.className = 'head'; else v.style.width = (28 + i * 1.6) * 0.9 + 'px';
+      el.appendChild(v);
     }
   }
+  Array.from(el.children).forEach(function (v, n) {
+    const s = n ? Math.sin(Math.PI * ((n - 1) / 12) * 0.85 + 0.25) : 0;
+    v.style.transform = 'translateX(' + Math.round(bend * (n ? 22 * s : 28) * 0.9) + 'px)';
+    if (n) v.style.backgroundColor = bend >= 0.75 && s > 0.75 ? 'var(--signal)' : '';
+  });
+}
+drawSpine(document.getElementById('spine-straight'), 0);
+(function todayDemo() {
+  const $ = function (id) { return document.getElementById(id); };
+  const LIMIT = 120, MAX = 124;
+  let mins = 80, state = '', hide;
 
-  const reset = () => {
-    start = Date.now();
-    toastShown = false;
-    toast.classList.remove('show');
-    toast.setAttribute('aria-hidden', 'true');
+  function render() {
+    const bend = mins / LIMIT, left = LIMIT - mins;
+    const pct = Math.min(bend, 1) * 100 + '%';
+    const next = left <= 0 ? 'past' : bend >= 0.75 ? 'drift' : 'ok';
+    $('mins').textContent = mins;
+    $('fill').style.width = pct;
+    $('marker').style.left = pct;
+    $('marker').style.background = next === 'ok' ? '' : 'var(--signal)';
+    $('status').textContent = next === 'past' ? 'Past your limit. Stand up.' : next === 'drift' ? 'Drifting. ' + left + ' min left.' : 'Aligned. Nudge in ' + left + ' min.';
+    drawSpine($('spine'), bend);
+    if (next === state) return;
+    // Ekran okuyucu yalnızca durum değişince konuşsun
+    if (state) $('live').textContent = next === 'past' ? 'Past your limit after 2 hours still.' : next === 'drift' ? 'The spine starts to bend.' : 'The spine is straight again.';
+    state = next;
+    $('phone').className = 'phone ' + (next === 'past' ? 'is-past' : 'is-idle');
+    if (next === 'past') $('stand').style.order = 0;
+    clearTimeout(hide);
+    $('note').classList.toggle('show', next === 'past');
+    if (next === 'past') hide = setTimeout(function () { $('note').classList.remove('show'); }, 6000);
+  }
+  $('gotup').addEventListener('click', function () {
+    mins = 0;
+    // Saat 2:06'da kalkıldı: yeni uyarı 4:06'da, postür kontrolü (3:00) artık daha yakın
+    $('when').textContent = '4:06 PM';
+    $('stand').style.order = 1;
     render();
-  };
-  document.getElementById('gotup').addEventListener('click', reset);
-  document.getElementById('toast-gotup').addEventListener('click', reset);
-
+  });
   render();
-  setInterval(render, 1000);
+  setInterval(function () { if (!document.hidden && mins < MAX) { mins += 1; render(); } }, 400);
 })();
 </script>
 </body>
